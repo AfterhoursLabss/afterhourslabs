@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AfterHours Labs
 
-## Getting Started
+The studio's website. The whole site is one night: scrolling moves a clock from 18:00 to 06:00, the city's lights go out, and you fly in through the three windows that stay lit.
 
-First, run the development server:
+## Run it
 
-```bash
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How it works
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Where | What |
+| --- | --- |
+| `src/content/studio.ts` | Names, links and descriptions. Start here to change words or add an app. |
+| `src/lib/night.ts` | The timeline. The time, the camera and the open room all come from one number, `p`. |
+| `src/lib/city.ts` | The skyline, sky, clock and windows, drawn on one canvas. |
+| `src/components/Night.tsx` | Ties scrolling (Lenis and GSAP) to the timeline and flies through the windows. |
+| `src/components/rooms/` | One room per app, each with something to play with (Framer Motion). |
+| `src/components/Flask.tsx` | The liquid in the lab. It only downloads when you get close. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+With reduced motion turned on, or without JavaScript, the site reads as a normal page.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `NEXT_PUBLIC_SITE_URL` to the site's address if it isn't on Vercel's production domain.
