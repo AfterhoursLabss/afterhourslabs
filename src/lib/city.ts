@@ -191,6 +191,22 @@ export class City {
       if (r.w * k < 260) this.frame(r, wall);
     }
     this.parapet(near, sky.haze, time);
+    this.ground(near, zoom);
+  }
+
+  /** Street-level dark, so the dial (and on phones, the words) stay readable. */
+  private ground(near: RGB, zoom: number) {
+    const { ctx, w, h, dpr } = this;
+    const a = 1 - smooth(zoom, 0.3, 1.6);
+    if (a <= 0) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const from = h * (w < h ? 0.46 : 0.8);
+    const g = ctx.createLinearGradient(0, from, 0, h);
+    g.addColorStop(0, css(near, 0));
+    g.addColorStop(w < h ? 0.36 : 0.62, css(near, 0.93 * a));
+    g.addColorStop(1, css(near, a));
+    ctx.fillStyle = g;
+    ctx.fillRect(0, from, w, h - from);
   }
 
   private frame(r: Rect, wall: RGB) {
@@ -227,10 +243,10 @@ export class City {
   private parapet(near: RGB, haze: RGB, time: number) {
     const { ctx } = this;
     ctx.fillStyle = css(mix(near, haze, 0.03));
-    ctx.fillRect(-900, 640, 1500, 1000);
-    ctx.fillRect(-900, 628, 1512, 14);
+    ctx.fillRect(-900, 568, 1500, 1000);
+    ctx.fillRect(-900, 556, 1512, 14);
     ctx.save();
-    ctx.translate(548, 628);
+    ctx.translate(556, 556);
     ctx.beginPath();
     ctx.ellipse(0, -13, 11, 15, 0, 0, 7);
     ctx.ellipse(-5, -31, 8.5, 7.5, 0, 0, 7);
@@ -263,7 +279,7 @@ export class City {
     const r = Math.min(w, h) * 0.09;
     ctx.fillStyle = css(set > 0 ? hex("#ffb98a") : hex("#fff0cf"));
     ctx.beginPath();
-    ctx.arc(w * (set > 0 ? 0.24 : 0.36), h * (0.78 - up * 0.2), r, 0, 7);
+    ctx.arc(w * (w < h ? 0.24 : 0.455), h * (0.8 - up * 0.2), r, 0, 7);
     ctx.fill();
   }
 

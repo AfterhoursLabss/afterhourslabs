@@ -1,0 +1,221 @@
+"use client";
+
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Lenis from "lenis";
+import { LazyMotion, domAnimation } from "framer-motion";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { RoomId } from "@/content/studio";
+import { City, LIT } from "@/lib/city";
+import { Place } from "./place";
+import { NIGHT, STOPS, clock, hourAt, smooth, viewAt } from "@/lib/night";
+
+const IDS = ["savvo", "reviva", "kinplay", "lab"] as const satisfies readonly RoomId[];
+const NAMES: Record<RoomId, string> = { savvo: "Savvo", reviva: "Reviva", kinplay: "Kinplay", lab: "The lab" };
+
+type Props = { rooms: Record<RoomId, ReactNode>; dusk: ReactNode; dawn: ReactNode };
+
+/**
+ * One fixed stage, and a tall empty track that you scroll. Without JavaScript, or with
+ * reduced motion, `data-live` is never set and everything reads as a normal page.
+ */
+export function Night({ rooms, dusk, dawn }: Props) {
+  const root = useRef<HTMLDivElement>(null);
+  const [place, setPlace] = useState<Place>({ inside: null, labNear: false });
+
+  useEffect(() => {
+    if (!document.documentElement.hasAttribute("data-live")) {
+      const t = setTimeout(() => setPlace({ inside: null, labNear: true }));
+      return () => clearTimeout(t);
+    }
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    const el = root.current!;
+    const $ = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
+    const canvas = $<HTMLCanvasElement>(".city");
+    const stage = $(".stage");
+    const dial = $<HTMLInputElement>(".dial input");
+    const moon = $(".dial-moon");
+    const time = $(".dial-time");
+    const panels = IDS.map((id) => $(`[data-room="${id}"]`));
+    const tags = IDS.map((id) => $(`[data-tag="${id}"]`));
+    const city = new City(canvas, getComputedStyle(document.body).getPropertyValue("--font-display"));
+    const now = { p: 0 };
+    const opening = { v: 0 };
+    let w = 0;
+    let h = 0;
+    let was = "";
+
+    const lenis = new Lenis({ lerp: 0.11 });
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const goTo = (p: number, seconds = 1.8) => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      lenis.scrollTo((p / NIGHT) * max, { duration: seconds, easing: (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2) });
+    };
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: true } });
+      tl.to(now, { p: NIGHT, duration: NIGHT }, 0)
+        .to("[data-beat='0']", { autoAlpha: 0, y: -40, duration: 0.3 }, 0.35)
+        .fromTo("[data-beat='1']", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.65)
+        .to("[data-beat='1']", { autoAlpha: 0, y: -40, duration: 0.25 }, 1.15)
+        .fromTo("[data-beat='2']", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 1.4)
+        .to("[data-beat='2']", { autoAlpha: 0, duration: 0.25 }, 2.2)
+        .fromTo("[data-beat='3']", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 12.6);
+      gsap.to(opening, { v: 1, duration: 1.5, ease: "power3.out", delay: 0.15 });
+      gsap.from("[data-beat='0'] > *", { y: 28, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.09, delay: 0.5 });
+    }, el);
+
+    const resize = () => {
+      w = stage.clientWidth;
+      h = stage.clientHeight;
+      city.resize(w, h);
+    };
+    const ro = new ResizeObserver(resize);
+    ro.observe(stage);
+    resize();
+
+    const frame = (seconds: number) => {
+      lenis.raf(seconds * 1000);
+      const p = now.p;
+      const hour = hourAt(p);
+      const view = viewAt(p, city.places);
+      const atHome = smooth(view[2] / city.places.home[2], 0.72, 0.95);
+      let inside: RoomId | null = null;
+
+      IDS.forEach((id, i) => {
+        const r = city.project(LIT[id], view);
+        const covers = r.x <= 0 && r.y <= 0 && r.x + r.w >= w && r.y + r.h >= h;
+        const seen = r.w > w * 0.1 && r.x < w && r.y < h && r.x + r.w > 0 && r.y + r.h > 0;
+        const panel = panels[i];
+        panel.style.visibility = seen ? "visible" : "hidden";
+        panel.inert = !covers;
+        if (covers) inside = id;
+        if (seen) {
+          const s = Math.min(1, Math.max(r.w / w, r.h / h));
+          const cx = r.x + r.w / 2;
+          const cy = r.y + r.h / 2;
+          const ix = Math.max(0, (w - r.w / s) / 2);
+          const iy = Math.max(0, (h - r.h / s) / 2);
+          panel.style.opacity = String(smooth(r.w / w, 0.1, 0.24));
+          // The words wait until you have arrived.
+          panel.style.setProperty("--here", String(covers ? 1 : smooth(s, 0.8, 1) * smooth(r.w / w, 0.6, 1)));
+          panel.style.clipPath = covers ? "none" : `inset(${iy}px ${ix}px)`;
+          panel.style.transform = covers ? "none" : `translate(${cx - w / 2}px, ${cy - h / 2}px) scale(${s})`;
+        }
+        const tag = tags[i];
+        const show = atHome * (id === "lab" ? smooth(hour, 25.8, 26.4) : smooth(hour, 20.4, 21.2));
+        tag.style.visibility = show > 0.02 ? "visible" : "hidden";
+        tag.style.opacity = String(show);
+        tag.style.transform = `translate(${r.x + r.w / 2}px, ${r.y + r.h / 2}px) translate(-50%, -50%)`;
+        tag.style.setProperty("--w", `${r.w}px`);
+        tag.style.setProperty("--h", `${r.h}px`);
+      });
+
+      if (!inside) {
+        city.intro = opening.v;
+        city.draw(view, hour, seconds * 1000);
+      }
+      const labNear = p > STOPS.kinplay - 0.4;
+      if (was !== `${inside}${labNear}`) {
+        was = `${inside}${labNear}`;
+        stage.dataset.inside = inside ?? "";
+        setPlace((old) => ({ inside, labNear: labNear || old.labNear }));
+      }
+      const t = clock(hour);
+      if (time.textContent !== t) {
+        time.textContent = t;
+        dial.setAttribute("aria-valuetext", inside ? `${t}, ${NAMES[inside]}` : t);
+      }
+      if (document.activeElement !== dial || !dragging) dial.value = String(p);
+      moon.style.left = `${(p / NIGHT) * 100}%`;
+    };
+
+    let dragging = false;
+    const drag = () => {
+      dragging = true;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      lenis.scrollTo((Number(dial.value) / NIGHT) * max, { lerp: 0.16 });
+    };
+    const drop = () => (dragging = false);
+    const point = (e: PointerEvent) => (city.pointer = { x: e.clientX, y: e.clientY });
+    const leave = () => (city.pointer = null);
+    const jump = (e: MouseEvent) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>("[data-goto]");
+      if (b) goTo(Number(b.dataset.goto), Number(b.dataset.seconds ?? 1.8));
+    };
+
+    dial.addEventListener("input", drag);
+    dial.addEventListener("change", drop);
+    addEventListener("pointermove", point, { passive: true });
+    document.addEventListener("pointerleave", leave);
+    el.addEventListener("click", jump);
+    gsap.ticker.add(frame);
+    gsap.ticker.lagSmoothing(0);
+    // The canvas can't redraw itself when the font arrives, so start once it has.
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+
+    return () => {
+      gsap.ticker.remove(frame);
+      ctx.revert();
+      ro.disconnect();
+      lenis.destroy();
+      removeEventListener("pointermove", point);
+      document.removeEventListener("pointerleave", leave);
+      dial.removeEventListener("input", drag);
+      dial.removeEventListener("change", drop);
+      el.removeEventListener("click", jump);
+    };
+  }, []);
+
+  return (
+    <LazyMotion features={domAnimation} strict>
+    <Place.Provider value={place}>
+    <div ref={root} className="night">
+      <div className="track" aria-hidden />
+      <main className="stage">
+        <canvas className="city" aria-hidden />
+        <div className="beat" data-beat="0">
+          {dusk}
+        </div>
+        <p className="beat" data-beat="1">
+          Everyone goes home.
+        </p>
+        <p className="beat" data-beat="2">
+          Three lights stay on.
+        </p>
+        {IDS.map((id) => (
+          <button key={id} className="tag" data-tag={id} data-goto={STOPS[id]}>
+            <span>{NAMES[id]}</span>
+          </button>
+        ))}
+        {IDS.map((id) => (
+          <section key={id} className="room" data-room={id} aria-label={NAMES[id]}>
+            {rooms[id]}
+          </section>
+        ))}
+        <div className="beat dawn" data-beat="3">
+          {dawn}
+        </div>
+      </main>
+      <div className="dial">
+        <span className="dial-time" aria-hidden>
+          18:00
+        </span>
+        <div className="dial-line">
+          {IDS.map((id) => (
+            <button key={id} data-goto={STOPS[id]} style={{ left: `${(STOPS[id] / NIGHT) * 100}%` }}>
+              {NAMES[id]}
+            </button>
+          ))}
+          <i className="dial-moon" aria-hidden />
+          <input type="range" min={0} max={NIGHT} step={0.01} defaultValue={0} aria-label="Move through the night" />
+        </div>
+      </div>
+    </div>
+    </Place.Provider>
+    </LazyMotion>
+  );
+}
