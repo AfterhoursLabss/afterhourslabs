@@ -109,13 +109,19 @@ export class City {
     this.canvas.height = Math.round(h * this.dpr);
   }
 
+  private get tall() {
+    return this.w / this.h < 0.85;
+  }
+
   get places(): Record<"home" | RoomId, View> {
     const { w, h } = this;
-    const width = Math.max(660, Math.min(1600, (900 * w) / h));
-    const portrait = smooth(width, 1150, 700);
+    const width = Math.min(1600, (900 * w) / h);
+    // On tall screens the studio fills the middle, with the words underneath.
+    const tall = Math.max(590, (w * 513) / (h * 0.4));
+    const home: View = this.tall ? [1120, 745 - (0.1 * h * tall) / w, tall] : [800, GROUND - (width * h) / w / 2, width];
     const into = (r: Rect): View => [r.x + r.w / 2, r.y + r.h / 2, Math.min(r.w, (r.h * w) / h) * 0.94];
     return {
-      home: [800 + 320 * portrait, GROUND - (width * h) / w / 2, width],
+      home,
       savvo: into(LIT.savvo),
       reviva: into(LIT.reviva),
       kinplay: into(LIT.kinplay),
@@ -196,14 +202,14 @@ export class City {
 
   /** Street-level dark, so the dial (and on phones, the words) stay readable. */
   private ground(near: RGB, zoom: number) {
-    const { ctx, w, h, dpr } = this;
+    const { ctx, w, h, dpr, tall } = this;
     const a = 1 - smooth(zoom, 0.3, 1.6);
     if (a <= 0) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const from = h * (w < h ? 0.46 : 0.8);
+    const from = h * (tall ? 0.6 : 0.8);
     const g = ctx.createLinearGradient(0, from, 0, h);
     g.addColorStop(0, css(near, 0));
-    g.addColorStop(w < h ? 0.36 : 0.62, css(near, 0.93 * a));
+    g.addColorStop(tall ? 0.16 : 0.62, css(near, (tall ? 1 : 0.93) * a));
     g.addColorStop(1, css(near, a));
     ctx.fillStyle = g;
     ctx.fillRect(0, from, w, h - from);
@@ -279,7 +285,7 @@ export class City {
     const r = Math.min(w, h) * 0.09;
     ctx.fillStyle = css(set > 0 ? hex("#ffb98a") : hex("#fff0cf"));
     ctx.beginPath();
-    ctx.arc(w * (w < h ? 0.24 : 0.455), h * (0.8 - up * 0.2), r, 0, 7);
+    ctx.arc(w * (this.tall ? 0.1 : 0.455), h * ((this.tall ? 0.56 : 0.8) - up * 0.2), r, 0, 7);
     ctx.fill();
   }
 
@@ -315,7 +321,7 @@ export class City {
     ctx.fillStyle = css(CREAM);
     ctx.font = `${size}px ${this.font}`;
     ctx.textAlign = "center";
-    ctx.translate(w / 2, h * (w < h ? 0.34 : 0.52) + rise);
+    ctx.translate(w / 2, h * (this.tall ? 0.265 : 0.52) + rise);
     ctx.scale(1 + zoom * 0.06, 1 + zoom * 0.06);
     let x = -total / 2;
     for (const c of clock(hour)) {

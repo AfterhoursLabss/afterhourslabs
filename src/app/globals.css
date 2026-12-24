@@ -554,3 +554,46 @@ body:has(.stage:is([data-inside="savvo"], [data-inside="reviva"], [data-inside="
     padding: 4px 2px;
   }
 }
+
+/* Small phones */
+@media (max-width: 860px) and (max-height: 720px) {
+  .platform {
+    display: none;
+  }
+  .passport {
+    height: 31svh;
+  }
+  .sms-pile {
+    height: 100px;
+  }
+  .sms {
+    min-height: 92px;
+    padding: 10px 18px;
+  }
+  .ledger li {
+    height: 26px;
+  }
+  .hint {
+    min-height: 0;
+  }
+  [data-live] .beat {
+    bottom: 84px;
+  }
+  .beat :is(h1, h2),
+  .beat[data-beat="1"],
+  .beat[data-beat="2"] {
+    font-size: 33px;
+  }
+  .beat > p:not(.links) {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .beat .links {
+    gap: 8px 18px;
+    font-size: 15px;
+  }
+  .beat .links .go {
+    padding: 10px 16px;
+  }
+}

@@ -27,13 +27,13 @@ export default function Home() {
         dawn={
           <>
             <h2>Good morning.</h2>
-            <p>Back to the day job. The lights come on again at six.</p>
+            <p>Back to the day job. Lights on again at six.</p>
             <p className="links">
               <a className="go" href={studio.github}>
                 Follow us on GitHub
               </a>
               <button data-goto="0" data-seconds="4">
-                Live the night again
+                Relive the night
               </button>
             </p>
           </>

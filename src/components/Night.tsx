@@ -211,7 +211,7 @@ export function Night({ rooms, dusk, dawn }: Props) {
             </button>
           ))}
           <i className="dial-moon" aria-hidden />
-          <input type="range" min={0} max={NIGHT} step={0.01} defaultValue={0} aria-label="Move through the night" />
+          <input type="range" min={0} max={NIGHT} step={0.05} defaultValue={0} aria-label="Move through the night" />
         </div>
       </div>
     </div>
