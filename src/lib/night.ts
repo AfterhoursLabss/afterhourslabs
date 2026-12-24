@@ -2,7 +2,7 @@
  * The site is one night. `p` is how far through it you are, from 0 to NIGHT.
  * Everything on screen (clock, sky, camera, rooms) is a pure function of `p`.
  */
-import { apps, type RoomId } from "@/content/studio";
+import { apps, lab, type RoomId } from "@/content/studio";
 
 export type View = [x: number, y: number, width: number];
 type Place = "home" | RoomId;
@@ -14,7 +14,7 @@ export const CHAPTERS: Record<RoomId, number> = {
   savvo: apps.savvo.chapters.length,
   reviva: apps.reviva.chapters.length,
   kinplay: apps.kinplay.chapters.length,
-  lab: 1,
+  lab: lab.length,
 };
 
 const LEGS: Leg[] = [];
@@ -33,7 +33,7 @@ stay("reviva", 24.8);
 leg(1.4, "reviva", "kinplay", 25.3);
 stay("kinplay", 26);
 leg(1.4, "kinplay", "lab", 27);
-stay("lab", 27.6);
+stay("lab", 28);
 leg(1.6, "lab", "home", 30);
 leg(0.5, "home", "home", 30);
 

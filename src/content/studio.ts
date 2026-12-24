@@ -11,8 +11,8 @@ export const studio = {
 
 export type RoomId = "savvo" | "reviva" | "kinplay" | "lab";
 
-/** Each app's room is a few chapters. The first one is titled with the app's name. */
-export type Chapter = { tab: string; title: string; text: string };
+/** Every room is a few chapters. An app's first one is titled with its name. `id` makes a link to it. */
+export type Chapter = { tab: string; title: string; text: string; id?: string };
 type App = { name: string; site: string; code: string; platform: string; chapters: Chapter[] };
 
 export const apps: Record<Exclude<RoomId, "lab">, App> = {
@@ -91,3 +91,29 @@ export const apps: Record<Exclude<RoomId, "lab">, App> = {
     ],
   },
 };
+
+export const lab: Chapter[] = [
+  {
+    tab: "The flask",
+    title: "Shake well after dark",
+    text: "This is where the next one starts. Give it a stir, or pick something up and throw it.",
+  },
+  {
+    tab: "Logo",
+    id: "brand",
+    title: "A flask with the night in it",
+    text: "Our logo is a lab flask holding a crescent moon: things we make after hours. Give it some room, and please don’t recolour it, stretch it or redraw it.",
+  },
+  {
+    tab: "Colours",
+    title: "Ink, dusk and one moon",
+    text: "Mostly night, with moon yellow saved for the thing you should look at. Tap a colour to copy it.",
+  },
+  {
+    tab: "Posters",
+    title: "For walls and profiles",
+    text: "Three posters that print sharp at A3, and banners already cut to size. Writing about us? Use anything here.",
+  },
+];
+
+export const brandKit = "/brand/afterhours-labs-brand.zip";

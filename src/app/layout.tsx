@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(studio.url),
   title: "AfterHours Labs: useful apps, made after the day job",
   description: studio.description,
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#15142b" };

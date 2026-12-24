@@ -18,6 +18,7 @@ npm run dev
 | `src/lib/city.ts` | The skyline, sky, clock and windows, drawn on one canvas. |
 | `src/components/Night.tsx` | Ties scrolling (Lenis and GSAP) to the timeline and flies through the windows. |
 | `src/components/rooms/` | One room per app, split into chapters you scroll through. Each chapter has its own thing to play with (Framer Motion). |
+| `brand/` | Draws the posters, banners and link preview from the same city. `node brand/render.mjs` rebuilds them into `public/brand` (needs Chrome). |
 | `src/components/Flask.tsx` | The liquid in the lab. It only downloads when you get close. |
 
 With reduced motion turned on, or without JavaScript, the site reads as a normal page.

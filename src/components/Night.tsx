@@ -146,18 +146,23 @@ export function Night({ rooms, dusk, dawn }: Props) {
     const leave = () => (city.pointer = null);
     const jump = (e: MouseEvent) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>("[data-goto]");
-      if (b) goTo(Number(b.dataset.goto), Number(b.dataset.seconds ?? 1.8));
+      if (!b) return;
+      e.preventDefault();
+      goTo(Number(b.dataset.goto), Number(b.dataset.seconds ?? 1.8));
     };
 
     dial.addEventListener("input", drag);
     dial.addEventListener("change", drop);
     addEventListener("pointermove", point, { passive: true });
     document.addEventListener("pointerleave", leave);
-    el.addEventListener("click", jump);
+    document.addEventListener("click", jump);
     gsap.ticker.add(frame);
     gsap.ticker.lagSmoothing(0);
     // The canvas can't redraw itself when the font arrives, so start once it has.
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
+    document.fonts.ready.then(() => {
+      ScrollTrigger.refresh();
+      if (location.hash === "#brand") goTo(stopAt("lab", 1), 0.01);
+    });
 
     return () => {
       gsap.ticker.remove(frame);
@@ -168,7 +173,7 @@ export function Night({ rooms, dusk, dawn }: Props) {
       document.removeEventListener("pointerleave", leave);
       dial.removeEventListener("input", drag);
       dial.removeEventListener("change", drop);
-      el.removeEventListener("click", jump);
+      document.removeEventListener("click", jump);
     };
   }, []);
 

@@ -5,16 +5,22 @@ import { LabRoom } from "@/components/rooms/LabRoom";
 import { RevivaRoom } from "@/components/rooms/RevivaRoom";
 import { SavvoRoom } from "@/components/rooms/SavvoRoom";
 import { studio } from "@/content/studio";
+import { stopAt } from "@/lib/night";
 
 export default function Home() {
   return (
     <>
       <header className="top">
         <span className="brand">
-          <Image src="/mark.png" alt="" width={36} height={36} priority />
+          <Image src="/mark.svg" alt="" width={36} height={36} priority unoptimized />
           AfterHours Labs
         </span>
-        <a href={studio.github}>GitHub</a>
+        <nav aria-label="Studio">
+          <a href="#brand" data-goto={stopAt("lab", 1)} data-seconds="2.4">
+            Brand
+          </a>
+          <a href={studio.github}>GitHub</a>
+        </nav>
       </header>
       <Night
         dusk={

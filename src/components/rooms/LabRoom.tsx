@@ -2,26 +2,41 @@
 
 import dynamic from "next/dynamic";
 import { useContext } from "react";
-import { studio } from "@/content/studio";
+import { brandKit, lab, studio } from "@/content/studio";
 import { Place } from "../place";
+import { Chapters } from "./Chapters";
+import { Colours } from "./lab/Colours";
+import { Logos } from "./lab/Logos";
+import { Posters } from "./lab/Posters";
 
 const Flask = dynamic(() => import("../Flask"), { ssr: false });
 
-/** The flask only downloads once you're on your way up to the lab. */
+/** The lab: the flask, then everything about the brand. The flask only downloads once you're on your way up. */
 export function LabRoom() {
-  const { inside, labNear } = useContext(Place);
+  const { inside, labNear, chapters } = useContext(Place);
+  const stirring = inside === "lab" && chapters?.lab === 0;
   return (
-    <div className="room-grid lab">
-      <div className="room-copy">
-        <h2>Shake well after dark</h2>
-        <p className="lede">This is where the next one starts. Give it a stir, or pick something up and throw it.</p>
-        <p className="links">
-          <a className="go" href={studio.github}>
-            Follow us on GitHub
-          </a>
-        </p>
-      </div>
-      <div className="room-play">{labNear ? <Flask active={inside === "lab"} /> : null}</div>
-    </div>
+    <Chapters
+      room="lab"
+      about="In the lab"
+      chapters={lab}
+      play={[labNear ? <Flask key="flask" active={stirring} /> : null, <Logos key="logo" />, <Colours key="colours" />, <Posters key="posters" />]}
+      extras={lab.map((c, i) =>
+        i === 0 ? (
+          <p key={c.tab} className="links">
+            <a className="go" href={studio.github}>
+              Follow us on GitHub
+            </a>
+          </p>
+        ) : (
+          <p key={c.tab} className="links">
+            <a className="go" href={brandKit} download>
+              Download the brand kit
+            </a>
+            <span className="small">ZIP, 3 MB</span>
+          </p>
+        ),
+      )}
+    />
   );
 }
