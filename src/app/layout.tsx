@@ -6,10 +6,15 @@ import "./globals.css";
 const display = Tenor_Sans({ weight: "400", subsets: ["latin"], variable: "--font-display" });
 const text = Figtree({ subsets: ["latin"], variable: "--font-text" });
 
+const title = "AfterHours Labs: useful apps, made after the day job";
+
 export const metadata: Metadata = {
   metadataBase: new URL(studio.url),
-  title: "AfterHours Labs: useful apps, made after the day job",
+  title,
   description: studio.description,
+  applicationName: studio.name,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", siteName: studio.name, locale: "en_IN", title, description: studio.description },
   twitter: { card: "summary_large_image" },
 };
 
