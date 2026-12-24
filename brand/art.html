@@ -1,0 +1,106 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>AfterHours Labs artwork</title>
+<!-- Every banner and poster, drawn from the same city as the site. `node brand/render.mjs` turns them into files. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Tenor+Sans&display=block" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-print-color-adjust: exact; }
+  body { background: #15142b; color: #f6f1e7; font-family: Figtree; }
+  #art { position: relative; overflow: hidden; }
+  #art > * { position: absolute; }
+  svg.city { inset: 0; width: 100%; height: 100%; }
+  h1 { font: 400 80px/1.02 "Tenor Sans"; letter-spacing: -0.035em; }
+  p { line-height: 1.4; }
+</style>
+<div id="art"></div>
+<script>
+  const LOGO = "../public/brand/logo/afterhours-labs-";
+  const SAVVO = "#a8e6cf", REVIVA = "#ffb51f", KINPLAY = "#cbbfff";
+  const NEAR = "#100f24", WARM = ["#ffcf87", "#f4b860", "#ffe0ae", "#e8a24f"];
+  const DUSK = { sky: ["#473d86", "#f09a7d"], far: "#5a4a86", mid: "#3c3158", main: "#18152f", dim: "#221f46", on: 1 };
+  const NIGHT = { sky: ["#141330", "#383277"], far: "#24214d", mid: "#1a1839", main: "#121027", dim: "#1e1c40", on: 0 };
+  const rect = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+  const seeded = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+  /** The skyline, in the site's own coordinates. `lit` puts the three lights at [column, row]. */
+  function city({ view: [cx, cy, width], w, h, look, lit, digits = "", sun = "", labels = false }) {
+    const rnd = seeded(11), H = (width * h) / w, L = cx - width / 2, T = cy - H / 2;
+    let s = "";
+    if (!look.on) for (let i = 0; i < 170; i++) s += `<circle cx="${L + rnd() * width}" cy="${T + rnd() * H * 0.75}" r="${(0.5 + rnd()) * (width / 1500)}" fill="#f6f1e7" opacity="${0.3 + rnd() * 0.5}"/>`;
+    s += sun + digits;
+    const block = (x, top, bw, wall, cw, ch, gx, gy, share) => {
+      s += rect(x, top, bw, 2400, wall);
+      const cols = Math.floor((bw - gx) / (cw + gx)), pad = (bw - cols * (cw + gx) + gx) / 2;
+      for (let y = top + gy * 1.8; y < Math.min(1400, T + H); y += ch + gy)
+        for (let c = 0; c < cols; c++) {
+          const on = rnd() < share && look.on, warm = WARM[(rnd() * 4) | 0];
+          s += rect(x + pad + c * (cw + gx), y, cw, ch, on ? warm : look.dim);
+        }
+    };
+    for (let x = -1300; x < 3000; ) { const bw = 90 + rnd() * 130; block(x, 520 + rnd() * 190, bw, look.far, 9, 13, 11, 15, 0.42); x += bw + rnd() * 14; }
+    block(640, 560, 180, look.mid, 20, 28, 18, 24, 0.55);
+    block(1440, 480, 230, look.mid, 20, 28, 18, 24, 0.55);
+    block(1700, 600, 260, look.mid, 22, 30, 20, 26, 0.5);
+    s += rect(852, 298, 536, 14, "#24214a") + `<path fill="${look.main}" d="M864 310h512v2200H864zM988 312v-58l61-22 61 22v58zM1290 190h3v112h-3zM1278 214h27v2.500h-27zM1282 226h19v2.500h-19z"/><circle cx="1291.500" cy="188" r="3.400" fill="#ff786e"/>` + rect(1010, 262, 78, 40, look.dim);
+    const lights = { [lit[0]]: [SAVVO, "Savvo"], [lit[1]]: [REVIVA, "Reviva"], [lit[2]]: [KINPLAY, "Kinplay"] };
+    for (let r = 0; r < 14; r++) for (let c = 0; c < 6; c++) {
+      const x = 900 + c * 76, y = 350 + r * 80, mine = lights[[c, r]], on = rnd() < 0.72 && look.on, warm = WARM[(rnd() * 4) | 0];
+      s += rect(x, y, 46, 58, mine ? mine[0] : on ? warm : look.dim) + rect(x + 22, y, 2, 58, look.main) + rect(x - 4, y + 58, 54, 4, "#25224b");
+      if (mine && labels) s += `<text x="${x + 23}" y="${y + 78}" text-anchor="middle" font-family="Figtree" font-weight="600" font-size="13" fill="#f6f1e7">${mine[1]}</text>`;
+    }
+    return `<svg class="city" viewBox="${L} ${T} ${width} ${H}"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2=".9"><stop stop-color="${look.sky[0]}"/><stop offset="1" stop-color="${look.sky[1]}"/></linearGradient></defs>${rect(L, T, width, H, "url(#sky)")}${s}</svg>`;
+  }
+  const cat = `<g transform="translate(556 556)" fill="${NEAR}"><ellipse cy="-13" rx="11" ry="15"/><ellipse cx="-5" cy="-31" rx="8.500" ry="7.500"/><path d="M-13-33l1-10 6 6 3-.5 4.500-5.500 1.500 11z"/><path d="M8-3C24-2 28-12 24-24" fill="none" stroke="${NEAR}" stroke-width="4" stroke-linecap="round"/></g>`;
+  const parapet = (html) => html.replace("</svg>", rect(-2000, 568, 2600, 2000, NEAR) + rect(-2000, 556, 2612, 14, NEAR) + cat + "</svg>");
+  const moon = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(-29)"><path fill="#ffd27a" d="M0 ${-r}A${r} ${r} 0 0 0 0 ${r}C${-r * 0.62} ${r * 0.62} ${-r * 0.62} ${-r * 0.62} 0 ${-r}z"/></g>`;
+  const digit = (t, x, y, size) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Tenor Sans" font-size="${size}" fill="#f6f1e7">${t}</text>`;
+  // The wordmark files have air around them; this places what you can see at (x, y).
+  const logo = (x, y, width, paper = "dark") => { const w = width / 0.853; return `<img src="${LOGO}lockup-${paper}-transparent.svg" style="left:${x - w * 0.074}px;top:${y - w * 0.062}px;width:${w}px">`; };
+  const LINE = "Useful apps, made after the day job.";
+  const COMPACT = ["4,1", "1,2", "3,0"];
+
+  const card = (w, h) => {
+    const view = [800, 900 - (1600 * h) / w / 2 - 20, 1600], size = 505;
+    const d = [["2", -1.635], ["1", -0.545], [":", 0], ["1", 0.545], ["8", 1.635]].map(([t, at]) => digit(t, 800 + at * size * 0.5, t === ":" ? 460 : 490, size)).join("");
+    return parapet(city({ view, w, h, look: NIGHT, lit: ["4,1", "1,3", "4,4"], labels: true, digits: d + moon(150, 285, 46) }))
+      + logo(48, h * 0.695, 350) + `<p style="left:48px;top:${h * 0.695 + 88}px;width:380px;font-size:27px;line-height:1.25;text-wrap:balance">${LINE}</p>`;
+  };
+  const windowsPoster = (w, h) => {
+    const cols = 5, rows = 5, gap = 44, m = 84, cw = (w - m * 2 - gap * (cols - 1)) / cols, ch = cw * 1.2;
+    const art = {
+      "3,1": [SAVVO, "Savvo", `<g transform="translate(-32 -32)"><path fill="#fff" d="M6.165 34.928L24.598 43.343 53.578 17.496A26 26 0 0 0 6.165 34.928Z"/><path fill="#17785a" d="M7.409 40.443L25.402 48.657 55.804 21.542A26 26 0 1 1 7.409 40.443Z"/></g>`],
+      "1,2": [REVIVA, "Reviva", `<g transform="translate(-32 -32)"><path fill="#fbfaf7" d="M13 12L14.75 12A3 3 0 0 0 20.75 12L24.25 12A3 3 0 0 0 30.25 12L33.75 12A3 3 0 0 0 39.75 12L43.25 12A3 3 0 0 0 49.25 12L51 12L51 14A3 3 0 0 0 51 20L51 24A3 3 0 0 0 51 30L51 34A3 3 0 0 0 51 40L51 44A3 3 0 0 0 51 50L51 52L49.25 52A3 3 0 0 0 43.25 52L39.75 52A3 3 0 0 0 33.75 52L30.25 52A3 3 0 0 0 24.25 52L20.75 52A3 3 0 0 0 14.75 52L13 52L13 50A3 3 0 0 0 13 44L13 40A3 3 0 0 0 13 34L13 30A3 3 0 0 0 13 24L13 20A3 3 0 0 0 13 14Z"/><path fill="#ffb51f" d="M21 40A11 11 0 0 1 43 40Z"/>${[-50, 0, 50].map((t) => `<rect x="30.2" y="21.5" width="3.6" height="5" rx="1.8" fill="#ffb51f" transform="rotate(${t} 32 40)"/>`).join("")}<rect x="17" y="40" width="30" height="5" rx="1" fill="#141217"/></g>`],
+      "3,3": [KINPLAY, "Kinplay", `<circle cx="-9" r="18" fill="#6d5ae6"/><circle cx="9" r="18" fill="#ff9fb3"/><circle r="5.500" fill="#292638"/>`],
+    };
+    let s = rect(0, 0, w, h, "#121027");
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = m + c * (cw + gap), y = 84 + r * (ch + 46), a = art[[c, r]];
+      s += rect(x, y, cw, ch, a ? a[0] : "#1e1c40") + rect(x - 10, y + ch, cw + 20, 9, "#25224b");
+      s += a ? `<g transform="translate(${x + cw / 2} ${y + ch / 2}) scale(${cw / 76})">${a[2]}</g>` : rect(x + cw / 2 - 3, y, 6, ch, "#121027");
+    }
+    return `<svg class="city" viewBox="0 0 ${w} ${h}">${s}</svg><h1 style="left:84px;top:1368px;font-size:104px">Three lights stay on.</h1><p style="left:88px;top:1538px;font-size:29px;font-weight:500">Savvo, Reviva and Kinplay</p>` + logo(w - 84 - 330, 1520, 330);
+  };
+
+  const PIECES = {
+    "og": [1200, 630, card],
+    "github": [1280, 640, card],
+    "x": [1500, 500, (w, h) => city({ view: [750, 430, 1500], w, h, look: NIGHT, lit: COMPACT, digits: moon(120, 285, 40) }) + logo(250, 128, 500) + `<p style="left:374px;top:232px;font-size:26px">${LINE}</p>`],
+    "linkedin": [1128, 191, (w, h) => city({ view: [800, 372, 1650], w, h, look: NIGHT, lit: ["1,0", "3,0", "4,0"], digits: moon(110, 330, 30) }) + logo(235, 46, 300) + `<p style="left:309px;top:109px;font-size:16px">${LINE}</p>`],
+    "youtube": [2560, 1440, (w, h) => city({ view: [800, 425, 2000], w, h, look: NIGHT, lit: COMPACT, digits: moon(300, 40, 70) }) + logo(545, 585, 640) + `<p style="left:703px;top:718px;font-size:34px">${LINE}</p>`],
+    "poster-six": [1191, 1684, (w, h) => {
+      const sun = `<circle cx="716" cy="600" r="92" fill="#ffb98a"/>`;
+      const d = digit("18", 1090, 130, 580) + digit("00", 1090, 566, 580);
+      return city({ view: [1090, 372, 1000], w, h, look: DUSK, lit: ["4,1", "1,3", "4,4"], digits: sun + d })
+        + `<div style="inset:auto 0 0;height:640px;background:linear-gradient(transparent,${NEAR} 42%)"></div><h1 style="left:84px;top:1330px;font-size:118px;width:900px">The day job<br>ends at six.</h1>` + logo(w - 84 - 330, 1520, 330);
+    }],
+    "poster-flask": [1191, 1684, (w, h) => `<div style="left:-80px;top:290px;width:1351px;height:1351px;border-radius:50%;background:#1f1d42"></div>${[[150, 700, 9], [1050, 560, 7], [980, 330, 5], [210, 420, 6], [1085, 1150, 9], [120, 1090, 6]].map(([x, y, r]) => `<div style="left:${x}px;top:${y}px;width:${r * 2}px;height:${r * 2}px;border-radius:50%;background:#ffd27a"></div>`).join("")}<img src="${LOGO}mark.svg" style="left:${w / 2 - 367}px;top:395px;width:734px"><h1 style="left:84px;top:84px;font-size:138px;width:1000px">Shake well<br>after dark</h1>` + logo(w - 84 - 330, 1545, 330)],
+    "poster-windows": [1191, 1684, windowsPoster],
+  };
+  window.PIECES = PIECES;
+  const [w, h, draw] = PIECES[new URLSearchParams(location.search).get("piece") ?? "og"];
+  const art = document.getElementById("art");
+  art.style.cssText = `width:${w}px;height:${h}px`;
+  art.innerHTML = draw(w, h);
+  document.head.insertAdjacentHTML("beforeend", `<style>@page{size:${w}px ${h}px;margin:0}</style>`);
+</script>
