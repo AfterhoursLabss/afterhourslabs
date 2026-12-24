@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { STAMP } from "@/lib/stamp";
 
 const N = 56;
 const LEVEL = -0.26;
@@ -19,6 +20,7 @@ function dot(c: Ctx, x: number, y: number, r: number, fill: string) {
 function makeBobs(): Bob[] {
   const top = new Path2D("M6.165 34.928L24.598 43.343 53.578 17.496A26 26 0 0 0 6.165 34.928Z");
   const low = new Path2D("M7.409 40.443L25.402 48.657 55.804 21.542A26 26 0 1 1 7.409 40.443Z");
+  const stamp = new Path2D(STAMP);
   const at = (x: number, y: number, r: number, draw: Bob["draw"]): Bob => ({ x, y, r, draw, vx: 0, vy: 0, a: 0 });
   return [
     at(-0.42, 0.1, 0.27, (c, s) => {
@@ -29,14 +31,28 @@ function makeBobs(): Bob[] {
       c.fillStyle = "#1f9a73";
       c.fill(low);
     }),
-    at(0.36, 0.05, 0.24, (c, s) => {
-      dot(c, 0, 0, s, "#fbfaf7");
+    at(0.36, 0.05, 0.26, (c, s) => {
+      c.scale(s / 25, s / 25);
+      c.translate(-32, -32);
+      c.fillStyle = "#fbfaf7";
+      c.fill(stamp);
       c.fillStyle = "#ffb51f";
       c.beginPath();
-      c.arc(0, s * 0.28, s * 0.48, Math.PI, 0);
+      c.arc(32, 40, 11, Math.PI, 0);
       c.fill();
+      for (const turn of [-50, 0, 50]) {
+        c.save();
+        c.translate(32, 40);
+        c.rotate((turn * Math.PI) / 180);
+        c.beginPath();
+        c.roundRect(-1.8, -18.5, 3.6, 5, 1.8);
+        c.fill();
+        c.restore();
+      }
       c.fillStyle = "#141217";
-      c.fillRect(-s * 0.68, s * 0.28, s * 1.36, s * 0.17);
+      c.beginPath();
+      c.roundRect(17, 40, 30, 5, 1);
+      c.fill();
     }),
     at(0, 0.45, 0.26, (c, s) => {
       dot(c, -s * 0.33, 0, s * 0.67, "#8b7cf6");
