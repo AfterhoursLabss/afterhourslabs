@@ -6,10 +6,12 @@ import { RevivaRoom } from "@/components/rooms/RevivaRoom";
 import { SavvoRoom } from "@/components/rooms/SavvoRoom";
 import { studio } from "@/content/studio";
 import { stopAt } from "@/lib/night";
+import { structuredData } from "@/lib/structured-data";
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
       <header className="top">
         <span className="brand">
           <Image src="/mark.svg" alt="" width={36} height={36} priority unoptimized />
