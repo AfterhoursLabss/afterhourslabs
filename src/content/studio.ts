@@ -1,6 +1,9 @@
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const url = process.env.NEXT_PUBLIC_SITE_URL ?? (vercel ? `https://${vercel}` : "http://localhost:3000");
+
 export const studio = {
   name: "AfterHours Labs",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url,
   description:
     "AfterHours Labs is an indie studio. We make useful apps in the hours after the day job: Savvo, Reviva and Kinplay.",
   github: "https://github.com/AfterhoursLabss",
