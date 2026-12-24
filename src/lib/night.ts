@@ -2,30 +2,46 @@
  * The site is one night. `p` is how far through it you are, from 0 to NIGHT.
  * Everything on screen (clock, sky, camera, rooms) is a pure function of `p`.
  */
-import type { RoomId } from "@/content/studio";
+import { apps, type RoomId } from "@/content/studio";
 
 export type View = [x: number, y: number, width: number];
 type Place = "home" | RoomId;
 type Leg = { to: number; from: Place; at: Place; hour: number };
 
-const LEGS: Leg[] = [
-  { to: 2.1, from: "home", at: "home", hour: 21.5 },
-  { to: 3.4, from: "home", at: "savvo", hour: 22 },
-  { to: 4.3, from: "savvo", at: "savvo", hour: 22.6 },
-  { to: 5.7, from: "savvo", at: "reviva", hour: 23.6 },
-  { to: 6.6, from: "reviva", at: "reviva", hour: 24.2 },
-  { to: 8.0, from: "reviva", at: "kinplay", hour: 25.2 },
-  { to: 8.9, from: "kinplay", at: "kinplay", hour: 25.8 },
-  { to: 10.3, from: "kinplay", at: "lab", hour: 27 },
-  { to: 11.3, from: "lab", at: "lab", hour: 27.6 },
-  { to: 12.9, from: "lab", at: "home", hour: 30 },
-  { to: 13.4, from: "home", at: "home", hour: 30 },
-];
+/** How much of the night one chapter of a room lasts. */
+const STEP = 0.8;
+export const CHAPTERS: Record<RoomId, number> = {
+  savvo: apps.savvo.chapters.length,
+  reviva: apps.reviva.chapters.length,
+  kinplay: apps.kinplay.chapters.length,
+  lab: 1,
+};
 
-export const NIGHT = LEGS[LEGS.length - 1].to;
+const LEGS: Leg[] = [];
+const arrive = {} as Record<RoomId, number>;
+let end = 0;
+const leg = (length: number, from: Place, at: Place, hour: number) => LEGS.push({ to: (end += length), from, at, hour });
+const stay = (at: RoomId, hour: number) => {
+  arrive[at] = end;
+  leg(CHAPTERS[at] * STEP, at, at, hour);
+};
+leg(2.1, "home", "home", 21.5);
+leg(1.3, "home", "savvo", 22);
+stay("savvo", 22.8);
+leg(1.4, "savvo", "reviva", 23.3);
+stay("reviva", 24.8);
+leg(1.4, "reviva", "kinplay", 25.3);
+stay("kinplay", 26);
+leg(1.4, "kinplay", "lab", 27);
+stay("lab", 27.6);
+leg(1.6, "lab", "home", 30);
+leg(0.5, "home", "home", 30);
 
-/** Where in the night each room is fully open. */
-export const STOPS: Record<RoomId, number> = { savvo: 3.75, reviva: 6.05, kinplay: 8.4, lab: 10.75 };
+export const NIGHT = end;
+
+/** Where in the night a room's chapter is fully open. */
+export const stopAt = (id: RoomId, chapter = 0) => arrive[id] + (chapter + 0.5) * STEP;
+export const chapterAt = (id: RoomId, p: number) => clamp(Math.floor((p - arrive[id]) / STEP), 0, CHAPTERS[id] - 1);
 
 const START_HOUR = 18;
 

@@ -8,7 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { RoomId } from "@/content/studio";
 import { City, LIT } from "@/lib/city";
 import { Place } from "./place";
-import { NIGHT, STOPS, clock, hourAt, smooth, viewAt } from "@/lib/night";
+import { NIGHT, chapterAt, clock, hourAt, smooth, stopAt, viewAt } from "@/lib/night";
 
 const IDS = ["savvo", "reviva", "kinplay", "lab"] as const satisfies readonly RoomId[];
 const NAMES: Record<RoomId, string> = { savvo: "Savvo", reviva: "Reviva", kinplay: "Kinplay", lab: "The lab" };
@@ -21,11 +21,11 @@ type Props = { rooms: Record<RoomId, ReactNode>; dusk: ReactNode; dawn: ReactNod
  */
 export function Night({ rooms, dusk, dawn }: Props) {
   const root = useRef<HTMLDivElement>(null);
-  const [place, setPlace] = useState<Place>({ inside: null, labNear: false });
+  const [place, setPlace] = useState<Place>({ inside: null, labNear: false, chapters: null });
 
   useEffect(() => {
     if (!document.documentElement.hasAttribute("data-live")) {
-      const t = setTimeout(() => setPlace({ inside: null, labNear: true }));
+      const t = setTimeout(() => setPlace({ inside: null, labNear: true, chapters: null }));
       return () => clearTimeout(t);
     }
     gsap.registerPlugin(ScrollTrigger);
@@ -63,7 +63,7 @@ export function Night({ rooms, dusk, dawn }: Props) {
         .to("[data-beat='1']", { autoAlpha: 0, y: -40, duration: 0.25 }, 1.15)
         .fromTo("[data-beat='2']", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 1.4)
         .to("[data-beat='2']", { autoAlpha: 0, duration: 0.25 }, 2.2)
-        .fromTo("[data-beat='3']", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 12.6);
+        .fromTo("[data-beat='3']", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4 }, NIGHT - 0.8);
       gsap.to(opening, { v: 1, duration: 1.5, ease: "power3.out", delay: 0.15 });
       gsap.from("[data-beat='0'] > *", { y: 28, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.09, delay: 0.5 });
     }, el);
@@ -118,11 +118,13 @@ export function Night({ rooms, dusk, dawn }: Props) {
         city.intro = opening.v;
         city.draw(view, hour, seconds * 1000);
       }
-      const labNear = p > STOPS.kinplay - 0.4;
-      if (was !== `${inside}${labNear}`) {
-        was = `${inside}${labNear}`;
+      const labNear = p > stopAt("kinplay");
+      const chapters = Object.fromEntries(IDS.map((id) => [id, chapterAt(id, p)])) as Record<RoomId, number>;
+      const is = `${inside} ${labNear} ${Object.values(chapters)}`;
+      if (was !== is) {
+        was = is;
         stage.dataset.inside = inside ?? "";
-        setPlace((old) => ({ inside, labNear: labNear || old.labNear }));
+        setPlace((old) => ({ inside, labNear: labNear || old.labNear, chapters }));
       }
       const t = clock(hour);
       if (time.textContent !== t) {
@@ -174,7 +176,7 @@ export function Night({ rooms, dusk, dawn }: Props) {
     <LazyMotion features={domAnimation} strict>
     <Place.Provider value={place}>
     <div ref={root} className="night">
-      <div className="track" aria-hidden />
+      <div className="track" style={{ height: `${Math.round(NIGHT * 86 + 100)}svh` }} aria-hidden />
       <main className="stage">
         <canvas className="city" aria-hidden />
         <div className="beat" data-beat="0">
@@ -187,7 +189,7 @@ export function Night({ rooms, dusk, dawn }: Props) {
           Three lights stay on.
         </p>
         {IDS.map((id) => (
-          <button key={id} className="tag" data-tag={id} data-goto={STOPS[id]}>
+          <button key={id} className="tag" data-tag={id} data-goto={stopAt(id)}>
             <span>{NAMES[id]}</span>
           </button>
         ))}
@@ -206,8 +208,8 @@ export function Night({ rooms, dusk, dawn }: Props) {
         </span>
         <div className="dial-line">
           {IDS.map((id) => (
-            <button key={id} data-goto={STOPS[id]} style={{ left: `${(STOPS[id] / NIGHT) * 100}%` }}>
-              {NAMES[id]}
+            <button key={id} data-goto={stopAt(id)} style={{ left: `${(stopAt(id) / NIGHT) * 100}%` }}>
+              {id === "lab" ? "Lab" : NAMES[id]}
             </button>
           ))}
           <i className="dial-moon" aria-hidden />

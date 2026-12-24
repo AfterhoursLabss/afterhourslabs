@@ -19,6 +19,7 @@ body {
 
 h1,
 h2,
+h3,
 .beat[data-beat="1"],
 .beat[data-beat="2"] {
   font-family: var(--font-display), sans-serif;
@@ -95,6 +96,9 @@ button {
   color: var(--room-ink);
   padding: 84px var(--edge) 96px;
 }
+.room:has(.tabs) {
+  padding-top: 132px;
+}
 [data-room="savvo"] {
   --room: #a8e6cf;
   --room-ink: #0b3527;
@@ -124,11 +128,14 @@ button {
   font-size: clamp(58px, 9.5vw, 168px);
   line-height: 0.92;
 }
+.room-copy h3 {
+  font-size: clamp(42px, 5.4vw, 92px);
+}
 .lab .room-copy h2 {
   font-size: clamp(42px, 6.2vw, 108px);
 }
 .lede {
-  max-width: 25em;
+  max-width: 27em;
   margin-top: 24px;
   font-size: clamp(17px, 1.5vw, 23px);
   line-height: 1.42;
@@ -218,7 +225,7 @@ button {
 }
 
 .stamping {
-  width: min(100%, 540px, 58svh);
+  width: min(100%, 540px, 54svh);
 }
 .passport {
   position: relative;
@@ -274,6 +281,375 @@ button {
   margin: 33%;
   border-radius: 50%;
   background: #292638;
+}
+
+/* Chapters inside a room */
+.tabs {
+  position: absolute;
+  z-index: 2;
+  top: 82px;
+  left: max(var(--edge), calc(50% - 750px));
+  display: flex;
+  gap: 24px;
+}
+.tabs button {
+  padding: 8px 0;
+  font-weight: 500;
+  opacity: 0.66;
+  border-bottom: 2px solid transparent;
+  transition: opacity 0.2s;
+}
+.tabs button:hover {
+  opacity: 1;
+}
+.tabs [aria-current] {
+  opacity: 1;
+  border-color: currentColor;
+}
+html:not([data-live]) .tabs {
+  display: none;
+}
+.small {
+  font-size: 15px;
+}
+.ink-button {
+  background: #141217;
+  color: #fff6e2;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ink-button:active {
+  transform: scale(0.95);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips button {
+  padding: 8px 15px;
+  font-weight: 500;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1.5px var(--room-ink);
+}
+.chips [aria-pressed="true"] {
+  background: var(--room-ink);
+  color: var(--room);
+}
+
+/* Reviva */
+.quests,
+.post,
+.meetup,
+.path {
+  width: min(100%, 500px, 62svh);
+}
+.quest,
+.post,
+.meetup,
+.path {
+  background: #fff6e2;
+  border-radius: 20px;
+  box-shadow: 0 26px 50px -26px rgb(80 45 0 / 0.7);
+}
+.quest {
+  display: grid;
+  gap: 4px;
+  padding: 22px;
+}
+.quest-name {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  min-height: 2.24em;
+}
+.quest-art {
+  display: grid;
+  place-items: center;
+  height: 27svh;
+  margin: 12px 0 14px;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.quest-art svg {
+  height: 23svh;
+}
+.quests .chips {
+  margin-top: 16px;
+  justify-content: space-between;
+}
+.quests .chips button {
+  padding-inline: 11px;
+  font-size: 15px;
+}
+.post header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  line-height: 1.3;
+}
+.post header svg {
+  width: 44px;
+}
+.post header span {
+  display: block;
+  font-size: 15px;
+}
+.photo {
+  position: relative;
+  height: 36svh;
+}
+.photo svg {
+  width: 100%;
+  height: 100%;
+}
+.burst {
+  position: absolute;
+  left: 76px;
+  bottom: 0;
+  pointer-events: none;
+}
+.burst i {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffb51f;
+  box-shadow: 0 0 0 5px rgb(255 246 226 / 0.75);
+}
+.post footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 84px;
+  padding: 14px 20px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+.post footer p > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.post footer svg {
+  flex: none;
+  width: 32px;
+}
+.meetup {
+  padding: 18px 22px 20px;
+}
+.table {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 44svh);
+  margin-inline: auto;
+}
+.cloth {
+  position: absolute;
+  inset: 0;
+}
+.seat {
+  position: absolute;
+  width: 21%;
+  aspect-ratio: 1;
+  margin: -10.5% 0 0 -10.5%;
+}
+.seat.empty {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2.5px dashed #141217;
+  font-weight: 600;
+}
+.seat.empty:has(span) {
+  border-color: transparent;
+}
+.seat.empty > span {
+  display: block;
+  width: 100%;
+}
+.meetup-info,
+.path-next,
+.path-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  line-height: 1.35;
+}
+.meetup-info {
+  margin-top: 12px;
+}
+.meetup-info b,
+.meetup-info span,
+.path-next b {
+  display: block;
+}
+.meetup-info b {
+  font-size: 20px;
+}
+.path {
+  padding: 22px;
+}
+.path-title b {
+  font-size: 20px;
+}
+.trail {
+  position: relative;
+  height: 40svh;
+  margin: 8px 0;
+}
+.trail > svg:first-child {
+  width: 100%;
+  height: 100%;
+}
+.trail > svg:first-child path {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  transition: opacity 0.4s;
+}
+.trail button {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  font-weight: 600;
+  background: #ecdcb8;
+  transition: background 0.3s 0.3s;
+}
+.trail [data-state="done"] {
+  background: #ffb51f;
+}
+.trail [data-state="next"] {
+  background: #141217;
+  color: #fff6e2;
+}
+.trail .cup {
+  position: absolute;
+  right: 0;
+  top: 2%;
+  width: 34%;
+  fill: none;
+  stroke: #141217;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Savvo */
+.ask {
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px 26px 24px;
+}
+.ask .chips {
+  --room: #a8e6cf;
+  margin-top: 12px;
+}
+.ask-name {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+.later {
+  margin-top: 14px;
+}
+.later > p:last-child {
+  padding: 12px 0;
+  border-top: 1px solid #1d5642;
+}
+.month .chips {
+  margin-bottom: 16px;
+}
+.month .ledger li {
+  display: grid;
+  grid-template-columns: 5em 1fr 4em;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+}
+.month .bar {
+  height: 14px;
+}
+.month .bar i {
+  display: block;
+  height: 100%;
+  background: #a8e6cf;
+  border-radius: 0 4px 4px 0;
+  transform-origin: left;
+}
+
+/* Kinplay */
+.shelf {
+  width: min(100%, 600px);
+}
+.people {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+.people p {
+  width: 11em;
+  text-align: center;
+}
+.people b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(64px, 15svh, 140px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.people button {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  font-size: 28px;
+  line-height: 1;
+  background: #292638;
+  color: #efeaff;
+  transition: transform 0.2s;
+}
+.people button:active {
+  transform: scale(0.9);
+}
+.people button:disabled {
+  opacity: 0.3;
+}
+.games {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+.games a {
+  padding: 9px 15px;
+  font-weight: 500;
+  border-radius: 10px;
+  background: #fff;
+  transition:
+    background 0.25s,
+    opacity 0.25s,
+    transform 0.25s;
+}
+.games a:hover {
+  transform: translateY(-3px);
+}
+.games [data-on="false"] {
+  background: transparent;
+  opacity: 0.4;
 }
 
 .flask {
@@ -335,10 +711,8 @@ html:not([data-live]) .beat {
   padding: 120px var(--edge) 80px;
   background: linear-gradient(#141330, #383277);
 }
-html:not([data-live]) .room {
-  min-height: 90svh;
-  display: grid;
-  align-items: center;
+html:not([data-live]) .room-grid {
+  min-height: 80svh;
 }
 
 /* The night */
@@ -349,7 +723,7 @@ html:not([data-live]) .room {
   position: fixed;
 }
 [data-live] .track {
-  height: 1250svh;
+  width: 1px;
 }
 [data-live] .stage {
   position: fixed;
@@ -371,8 +745,38 @@ html:not([data-live]) .room {
 [data-live] .beat:not([data-beat="0"]) {
   visibility: hidden;
 }
-[data-live] .room-grid {
+[data-live] .room > * {
   opacity: var(--here, 0);
+}
+[data-live] .room-in {
+  display: grid;
+  align-items: center;
+}
+[data-live] .chapter {
+  grid-area: 1 / 1;
+  transition: visibility 0.5s;
+}
+[data-live] .chapter > * {
+  transition:
+    opacity 0.4s,
+    transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+[data-live] .chapter > .room-play {
+  transition-delay: 0.05s;
+}
+[data-live] .chapter:not([data-at="now"]) {
+  visibility: hidden;
+}
+[data-live] .chapter:not([data-at="now"]) > * {
+  opacity: 0;
+  transition-duration: 0.22s, 0.5s;
+  transition-delay: 0s;
+}
+[data-live] .chapter[data-at="before"] > * {
+  transform: translateY(-46px);
+}
+[data-live] .chapter[data-at="after"] > * {
+  transform: translateY(46px);
 }
 [data-live] .room {
   position: absolute;
@@ -490,6 +894,101 @@ body:has(.stage:is([data-inside="savvo"], [data-inside="reviva"], [data-inside="
   .room {
     padding: 74px var(--edge) 86px;
   }
+  .room:has(.tabs) {
+    padding-top: 112px;
+  }
+  .tabs {
+    top: 66px;
+    gap: 16px;
+    font-size: 15px;
+  }
+  .room-copy h3 {
+    font-size: clamp(32px, 9.4vw, 60px);
+  }
+  .ink-button {
+    padding: 10px 16px;
+  }
+  .chips {
+    gap: 6px;
+  }
+  .chips button {
+    padding: 5px 11px;
+    font-size: 15px;
+  }
+  .quest {
+    padding: 16px;
+  }
+  .quest-name {
+    font-size: 23px;
+    min-height: 0;
+  }
+  .quest-art {
+    height: 15svh;
+    margin: 8px 0 10px;
+  }
+  .quest-art svg {
+    height: 13svh;
+  }
+  .quests .chips {
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .post header {
+    padding: 10px 16px;
+  }
+  .photo {
+    height: 22svh;
+  }
+  .post footer {
+    padding: 8px 16px;
+    min-height: 64px;
+  }
+  .meetup {
+    padding: 10px 16px 14px;
+  }
+  .table {
+    width: 27svh;
+  }
+  .meetup-info {
+    margin-top: 4px;
+  }
+  .path {
+    padding: 14px 16px;
+  }
+  .trail {
+    height: 24svh;
+  }
+  .trail button {
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    font-size: 15px;
+  }
+  .ask {
+    padding: 14px 18px 16px;
+  }
+  .ask-name {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .month .ledger li {
+    height: 34px;
+  }
+  .people b {
+    font-size: 60px;
+  }
+  .people button {
+    width: 46px;
+    height: 46px;
+  }
+  .games {
+    gap: 5px;
+    margin-top: 12px;
+  }
+  .games a {
+    padding: 4px 9px;
+    font-size: 14px;
+  }
   .room-grid {
     grid-template-columns: 1fr;
     gap: 22px;
@@ -555,10 +1054,194 @@ body:has(.stage:is([data-inside="savvo"], [data-inside="reviva"], [data-inside="
   }
 }
 
+/* Short laptops */
+@media (min-width: 861px) and (max-height: 740px) {
+  .room:has(.tabs) {
+    padding: 118px var(--edge) 78px;
+  }
+  .links {
+    margin-top: 16px;
+  }
+  .stamping {
+    width: 50svh;
+  }
+  .hint {
+    margin-top: 12px;
+    min-height: 0;
+  }
+  .quest {
+    padding: 16px 20px;
+  }
+  .quest-name {
+    min-height: 0;
+    font-size: 27px;
+  }
+  .quest-art {
+    height: 22svh;
+    margin: 8px 0 10px;
+  }
+  .quest-art svg {
+    height: 19svh;
+  }
+  .quests .chips {
+    margin-top: 10px;
+  }
+  .photo {
+    height: 33svh;
+  }
+  .ask {
+    padding: 16px 22px;
+  }
+  .ask-name {
+    margin-bottom: 6px;
+  }
+  .ledger {
+    padding-block: 18px 8px;
+  }
+  .ledger li {
+    height: 40px;
+  }
+  .month .ledger li {
+    height: 44px;
+  }
+  .games {
+    margin-top: 14px;
+  }
+  .games a {
+    padding: 6px 13px;
+  }
+}
+
 /* Small phones */
 @media (max-width: 860px) and (max-height: 720px) {
-  .platform {
+  .platform,
+  .chapter:has(h2) .links {
     display: none;
+  }
+  .room {
+    padding: 70px var(--edge) 76px;
+  }
+  .room:has(.tabs) {
+    padding: 104px var(--edge) 72px;
+  }
+  .tabs {
+    top: 60px;
+  }
+  .room-grid {
+    gap: 14px;
+  }
+  .room-copy h2 {
+    font-size: 44px;
+  }
+  .lab .room-copy h2 {
+    font-size: 36px;
+  }
+  .room-copy h3 {
+    font-size: 29px;
+  }
+  .lede {
+    margin-top: 7px;
+    font-size: 15px;
+    line-height: 1.36;
+  }
+  .links {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+  .links > * {
+    padding: 8px 0;
+  }
+  .links .go {
+    padding: 8px 15px;
+  }
+  .ink-button {
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+  .quest {
+    padding: 12px 14px;
+    gap: 2px;
+  }
+  .quest-name {
+    font-size: 20px;
+  }
+  .quest-art {
+    height: 11svh;
+    margin: 6px 0 8px;
+  }
+  .quest-art svg {
+    height: 10svh;
+  }
+  .quests .chips {
+    justify-content: center;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .quests .chips button {
+    padding: 3px 10px;
+    font-size: 14px;
+  }
+  .photo {
+    height: 19svh;
+  }
+  .table {
+    width: 23svh;
+  }
+  .seat.empty {
+    font-size: 11px;
+    border-width: 2px;
+  }
+  .path {
+    padding: 10px 14px;
+  }
+  .trail {
+    height: 17svh;
+    margin: 2px 0;
+  }
+  .trail button {
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    font-size: 13px;
+  }
+  .ask {
+    padding: 10px 16px 12px;
+  }
+  .ask .chips {
+    margin-top: 6px;
+  }
+  .later {
+    margin-top: 8px;
+  }
+  .later > p:last-child {
+    padding: 5px 0;
+  }
+  .month .chips {
+    margin-bottom: 8px;
+  }
+  .month .ledger li {
+    height: 27px;
+  }
+  .month .spent strong {
+    font-size: 30px;
+  }
+  .people b {
+    font-size: 44px;
+  }
+  .people button {
+    width: 40px;
+    height: 40px;
+  }
+  .games {
+    gap: 3px;
+    margin-top: 6px;
+  }
+  .games a {
+    padding: 2px 7px;
+    font-size: 13px;
+  }
+  .flask {
+    height: 40svh;
   }
   .passport {
     height: 31svh;

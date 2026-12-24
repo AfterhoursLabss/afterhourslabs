@@ -3,11 +3,10 @@
 import { m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { reply, winner, type Cell } from "@/lib/xo";
-import { RoomShell } from "./RoomShell";
 
 const EMPTY: Cell[] = Array(9).fill(null);
 
-export function KinplayRoom() {
+export function Board() {
   const [board, setBoard] = useState(EMPTY);
   const [turn, setTurn] = useState<"you" | "us">("you");
   const won = winner(board);
@@ -39,7 +38,7 @@ export function KinplayRoom() {
   else if (over) status = "A draw. Fair enough.";
 
   return (
-    <RoomShell app="kinplay">
+    <>
       <div className="xo" role="group" aria-label="Three in a row">
         {board.map((c, i) => (
           <button
@@ -61,6 +60,6 @@ export function KinplayRoom() {
       <p className="hint" aria-live="polite">
         {status} {over ? <button onClick={again}>Play again</button> : null}
       </p>
-    </RoomShell>
+    </>
   );
 }
