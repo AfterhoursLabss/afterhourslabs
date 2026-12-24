@@ -53,7 +53,7 @@ export const apps: Record<Exclude<RoomId, "lab">, App> = {
       {
         tab: "Proof",
         title: "Go do it, then show it",
-        text: "Post a photo as proof and your friends cheer you on. The feed is real things people did today, with glimpses in between: quick updates that are gone in 24 hours.",
+        text: "Post a photo as proof and your friends give you Respect. The feed is real things people did today, with glimpses in between: quick updates that are gone in 24 hours.",
       },
       {
         tab: "Stamps",

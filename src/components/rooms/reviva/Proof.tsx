@@ -2,17 +2,19 @@
 
 import { AnimatePresence, m } from "framer-motion";
 import { useState } from "react";
-import { Face } from "./art";
+import { Face, Fist } from "./art";
 
-const REPLIES = [
-  { who: "Dev", says: "That sky! Worth the 5 am alarm.", skin: "#c98f62", hair: "#2b1d1a" },
-  { who: "Nila", says: "Taking me next time, right?", skin: "#e3ad80", hair: "#5a2f22" },
-  { who: "Sam", says: "Okay, now I have to do mine.", skin: "#f0c7a0", hair: "#141217" },
-];
+const pop = { type: "spring", stiffness: 520, damping: 15 } as const;
 
+/** A post from the feed. As in the app, tap the fist or double tap the photo to give Respect. */
 export function Proof() {
-  const [cheers, setCheers] = useState(0);
-  const reply = REPLIES[Math.max(0, cheers - 1) % REPLIES.length];
+  const [respected, setRespected] = useState(false);
+  const [burst, setBurst] = useState(0);
+
+  function give() {
+    setRespected(true);
+    setBurst(burst + 1);
+  }
 
   return (
     <article className="post">
@@ -23,7 +25,7 @@ export function Proof() {
           <span>Catch a sunrise ride</span>
         </p>
       </header>
-      <div className="photo">
+      <div className="photo" onDoubleClick={give}>
         <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a bicycle by the sea at sunrise">
           <path fill="#ffcf9e" d="M0 0h400v250H0z" />
           <path fill="#ffb98f" d="M0 88h400v80H0z" />
@@ -38,35 +40,44 @@ export function Proof() {
           </g>
         </svg>
         <AnimatePresence>
-          {cheers > 0 ? (
-            <m.div key={cheers} className="burst" aria-hidden initial={{ opacity: 1 }} animate={{ opacity: 0 }} transition={{ duration: 0.5, delay: 0.55 }}>
-              {[...Array(7)].map((_, i) => (
-                <m.i
-                  key={i}
-                  initial={{ x: 0, y: 0, scale: 0.3 }}
-                  animate={{ x: (i - 3) * 30, y: -70 - ((i * 53) % 90), scale: 1 }}
-                  transition={{ duration: 0.95, ease: [0.1, 0.7, 0.3, 1] }}
-                />
-              ))}
+          {burst > 0 && respected ? (
+            <m.div
+              key={burst}
+              className="big-fist"
+              aria-hidden
+              initial={{ scale: 0.3, opacity: 0, rotate: -14 }}
+              animate={{ scale: [0.3, 1.15, 1, 1, 1.1], opacity: [0, 1, 1, 1, 0], rotate: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.05, times: [0, 0.2, 0.32, 0.75, 1] }}
+            >
+              <Fist filled />
             </m.div>
           ) : null}
         </AnimatePresence>
       </div>
       <footer>
-        <button className="ink-button" onClick={() => setCheers(cheers + 1)}>
-          Cheer {cheers > 0 ? 11 + cheers : 11}
+        <button
+          className="respect"
+          aria-pressed={respected}
+          aria-label={respected ? "Remove Respect" : "Give Respect"}
+          onClick={() => (respected ? setRespected(false) : give())}
+        >
+          <m.span key={String(respected)} initial={{ scale: respected ? 0.4 : 0.85 }} animate={{ scale: 1 }} transition={pop}>
+            <Fist filled={respected} />
+          </m.span>
+          {respected ? 12 : 11}
         </button>
         <p aria-live="polite">
-          {cheers > 0 ? (
-            <m.span key={cheers} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <Face skin={reply.skin} hair={reply.hair} />
-              <span>
-                <b>{reply.who}</b> {reply.says}
-              </span>
-            </m.span>
+          {respected ? (
+            <>
+              Respect from <b>you</b> and 11 others
+            </>
           ) : (
-            "Go on, cheer for Meera."
+            <>
+              Respect from <b>Dev</b> and 10 others
+            </>
           )}
+          <span>{respected ? "Meera will know it was you." : "Tap the fist, or double tap the photo."}</span>
         </p>
       </footer>
     </article>
