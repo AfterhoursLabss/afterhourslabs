@@ -17,8 +17,11 @@ const saveAs = (k: Kind, type: string, paper: boolean) => {
 
 export function Logos() {
   const [at, setAt] = useState(0);
-  const [paper, setPaper] = useState(false);
+  const [onPaper, setPaper] = useState(false);
   const k = KINDS[at];
+  // The moving logo has dark corners built in, so it only goes on night.
+  const nightOnly = k.name === "Moving";
+  const paper = onPaper && !nightOnly;
   return (
     <div className="logos">
       <div className="logo-view" data-paper={paper}>
@@ -31,9 +34,11 @@ export function Logos() {
           unoptimized
           style={{ width: `${k.share}%` }}
         />
-        <button className="ground" onClick={() => setPaper(!paper)}>
-          {paper ? "On night" : "On paper"}
-        </button>
+        {nightOnly ? null : (
+          <button className="ground" onClick={() => setPaper(!paper)}>
+            {paper ? "On night" : "On paper"}
+          </button>
+        )}
       </div>
       <div className="logo-tools">
         <div className="chips" role="group" aria-label="Pick a logo">
