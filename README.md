@@ -23,4 +23,4 @@ npm run dev
 
 With reduced motion turned on, or without JavaScript, the site reads as a normal page.
 
-Set `NEXT_PUBLIC_SITE_URL` to the site's address if it isn't on Vercel's production domain.
+The site's address is set once, at the top of `src/content/studio.ts`. Link previews, the sitemap, `robots.txt`, `llms.txt` and structured data all use it.
