@@ -10,7 +10,7 @@ export function RoomShell({ app, play }: { app: keyof typeof apps; play: ReactNo
       <a className="go" href={a.site}>
         Visit {a.name}
       </a>
-      <a href={a.code}>See the code</a>
+      {a.code ? <a href={a.code}>See the code</a> : null}
     </p>
   );
   const extras = a.chapters.map((c, i) => (

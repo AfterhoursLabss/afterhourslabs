@@ -15,7 +15,7 @@ export type Rect = { x: number; y: number; w: number; h: number };
 
 export const LIT: Record<RoomId, Rect & { color: string }> = {
   savvo: { x: 1204, y: 430, w: 46, h: 58, color: "#a8e6cf" },
-  reviva: { x: 976, y: 590, w: 46, h: 58, color: "#ffb51f" },
+  revivaa: { x: 976, y: 590, w: 46, h: 58, color: "#ffb51f" },
   kinplay: { x: 1204, y: 670, w: 46, h: 58, color: "#cbbfff" },
   lab: { x: 1010, y: 262, w: 78, h: 40, color: "#5a4fc4" },
 };
@@ -123,7 +123,7 @@ export class City {
     return {
       home,
       savvo: into(LIT.savvo),
-      reviva: into(LIT.reviva),
+      revivaa: into(LIT.revivaa),
       kinplay: into(LIT.kinplay),
       lab: into(LIT.lab),
     };

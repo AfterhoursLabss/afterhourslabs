@@ -16,7 +16,7 @@
 <div id="art"></div>
 <script>
   const LOGO = "../public/brand/logo/afterhours-labs-";
-  const SAVVO = "#a8e6cf", REVIVA = "#ffb51f", KINPLAY = "#cbbfff";
+  const SAVVO = "#a8e6cf", REVIVAA = "#ffb51f", KINPLAY = "#cbbfff";
   const NEAR = "#100f24", WARM = ["#ffcf87", "#f4b860", "#ffe0ae", "#e8a24f"];
   const DUSK = { sky: ["#473d86", "#f09a7d"], far: "#5a4a86", mid: "#3c3158", main: "#18152f", dim: "#221f46", on: 1 };
   const NIGHT = { sky: ["#141330", "#383277"], far: "#24214d", mid: "#1a1839", main: "#121027", dim: "#1e1c40", on: 0 };
@@ -43,7 +43,7 @@
     block(1440, 480, 230, look.mid, 20, 28, 18, 24, 0.55);
     block(1700, 600, 260, look.mid, 22, 30, 20, 26, 0.5);
     s += rect(852, 298, 536, 14, "#24214a") + `<path fill="${look.main}" d="M864 310h512v2200H864zM988 312v-58l61-22 61 22v58zM1290 190h3v112h-3zM1278 214h27v2.500h-27zM1282 226h19v2.500h-19z"/><circle cx="1291.500" cy="188" r="3.400" fill="#ff786e"/>` + rect(1010, 262, 78, 40, look.dim);
-    const lights = { [lit[0]]: [SAVVO, "Savvo"], [lit[1]]: [REVIVA, "Reviva"], [lit[2]]: [KINPLAY, "Kinplay"] };
+    const lights = { [lit[0]]: [SAVVO, "Savvo"], [lit[1]]: [REVIVAA, "Revivaa"], [lit[2]]: [KINPLAY, "Kinplay"] };
     for (let r = 0; r < 14; r++) for (let c = 0; c < 6; c++) {
       const x = 900 + c * 76, y = 350 + r * 80, mine = lights[[c, r]], on = rnd() < 0.72 && look.on, warm = WARM[(rnd() * 4) | 0];
       s += rect(x, y, 46, 58, mine ? mine[0] : on ? warm : look.dim) + rect(x + 22, y, 2, 58, look.main) + rect(x - 4, y + 58, 54, 4, "#25224b");
@@ -70,7 +70,7 @@
     const cols = 5, rows = 5, gap = 44, m = 84, cw = (w - m * 2 - gap * (cols - 1)) / cols, ch = cw * 1.2;
     const art = {
       "3,1": [SAVVO, "Savvo", `<g transform="translate(-32 -32)"><path fill="#fff" d="M6.165 34.928L24.598 43.343 53.578 17.496A26 26 0 0 0 6.165 34.928Z"/><path fill="#17785a" d="M7.409 40.443L25.402 48.657 55.804 21.542A26 26 0 1 1 7.409 40.443Z"/></g>`],
-      "1,2": [REVIVA, "Reviva", `<g transform="translate(-32 -32)"><path fill="#fbfaf7" d="M13 12L14.75 12A3 3 0 0 0 20.75 12L24.25 12A3 3 0 0 0 30.25 12L33.75 12A3 3 0 0 0 39.75 12L43.25 12A3 3 0 0 0 49.25 12L51 12L51 14A3 3 0 0 0 51 20L51 24A3 3 0 0 0 51 30L51 34A3 3 0 0 0 51 40L51 44A3 3 0 0 0 51 50L51 52L49.25 52A3 3 0 0 0 43.25 52L39.75 52A3 3 0 0 0 33.75 52L30.25 52A3 3 0 0 0 24.25 52L20.75 52A3 3 0 0 0 14.75 52L13 52L13 50A3 3 0 0 0 13 44L13 40A3 3 0 0 0 13 34L13 30A3 3 0 0 0 13 24L13 20A3 3 0 0 0 13 14Z"/><path fill="#ffb51f" d="M21 40A11 11 0 0 1 43 40Z"/>${[-50, 0, 50].map((t) => `<rect x="30.2" y="21.5" width="3.6" height="5" rx="1.8" fill="#ffb51f" transform="rotate(${t} 32 40)"/>`).join("")}<rect x="17" y="40" width="30" height="5" rx="1" fill="#141217"/></g>`],
+      "1,2": [REVIVAA, "Revivaa", `<g transform="translate(-32 -32)"><path fill="#fbfaf7" d="M13 12L14.75 12A3 3 0 0 0 20.75 12L24.25 12A3 3 0 0 0 30.25 12L33.75 12A3 3 0 0 0 39.75 12L43.25 12A3 3 0 0 0 49.25 12L51 12L51 14A3 3 0 0 0 51 20L51 24A3 3 0 0 0 51 30L51 34A3 3 0 0 0 51 40L51 44A3 3 0 0 0 51 50L51 52L49.25 52A3 3 0 0 0 43.25 52L39.75 52A3 3 0 0 0 33.75 52L30.25 52A3 3 0 0 0 24.25 52L20.75 52A3 3 0 0 0 14.75 52L13 52L13 50A3 3 0 0 0 13 44L13 40A3 3 0 0 0 13 34L13 30A3 3 0 0 0 13 24L13 20A3 3 0 0 0 13 14Z"/><path fill="#ffb51f" d="M21 40A11 11 0 0 1 43 40Z"/>${[-50, 0, 50].map((t) => `<rect x="30.2" y="21.5" width="3.6" height="5" rx="1.8" fill="#ffb51f" transform="rotate(${t} 32 40)"/>`).join("")}<rect x="17" y="40" width="30" height="5" rx="1" fill="#141217"/></g>`],
       "3,3": [KINPLAY, "Kinplay", `<circle cx="-9" r="18" fill="#6d5ae6"/><circle cx="9" r="18" fill="#ff9fb3"/><circle r="5.500" fill="#292638"/>`],
     };
     let s = rect(0, 0, w, h, "#121027");
@@ -79,7 +79,7 @@
       s += rect(x, y, cw, ch, a ? a[0] : "#1e1c40") + rect(x - 10, y + ch, cw + 20, 9, "#25224b");
       s += a ? `<g transform="translate(${x + cw / 2} ${y + ch / 2}) scale(${cw / 76})">${a[2]}</g>` : rect(x + cw / 2 - 3, y, 6, ch, "#121027");
     }
-    return `<svg class="city" viewBox="0 0 ${w} ${h}">${s}</svg><h1 style="left:84px;top:1368px;font-size:104px">Three lights stay on.</h1><p style="left:88px;top:1538px;font-size:29px;font-weight:500">Savvo, Reviva and Kinplay</p>` + logo(w - 84 - 330, 1520, 330);
+    return `<svg class="city" viewBox="0 0 ${w} ${h}">${s}</svg><h1 style="left:84px;top:1368px;font-size:104px">Three lights stay on.</h1><p style="left:88px;top:1538px;font-size:29px;font-weight:500">Savvo, Revivaa and Kinplay</p>` + logo(w - 84 - 330, 1520, 330);
   };
 
   const PIECES = {

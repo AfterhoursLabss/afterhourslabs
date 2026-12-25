@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Night } from "@/components/Night";
 import { KinplayRoom } from "@/components/rooms/KinplayRoom";
 import { LabRoom } from "@/components/rooms/LabRoom";
-import { RevivaRoom } from "@/components/rooms/RevivaRoom";
+import { RevivaaRoom } from "@/components/rooms/RevivaaRoom";
 import { SavvoRoom } from "@/components/rooms/SavvoRoom";
 import { studio } from "@/content/studio";
 import { stopAt } from "@/lib/night";
@@ -31,7 +31,7 @@ export default function Home() {
             <p>AfterHours Labs is an indie studio. We make useful apps in the hours after. Scroll to stay late.</p>
           </>
         }
-        rooms={{ savvo: <SavvoRoom />, reviva: <RevivaRoom />, kinplay: <KinplayRoom />, lab: <LabRoom /> }}
+        rooms={{ savvo: <SavvoRoom />, revivaa: <RevivaaRoom />, kinplay: <KinplayRoom />, lab: <LabRoom /> }}
         dawn={
           <>
             <h2>Good morning.</h2>

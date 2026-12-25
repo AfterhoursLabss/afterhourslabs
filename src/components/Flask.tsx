@@ -332,7 +332,7 @@ export default function Flask({ active }: { active: boolean }) {
       ref={ref}
       className="flask"
       role="img"
-      aria-label="A flask of purple liquid with the Savvo, Reviva and Kinplay logos floating in it"
+      aria-label="A flask of purple liquid with the Savvo, Revivaa and Kinplay logos floating in it"
     />
   );
 }

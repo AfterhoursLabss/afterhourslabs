@@ -10,8 +10,8 @@ import { City, LIT } from "@/lib/city";
 import { Place } from "./place";
 import { NIGHT, chapterAt, clock, hourAt, smooth, stopAt, viewAt } from "@/lib/night";
 
-const IDS = ["savvo", "reviva", "kinplay", "lab"] as const satisfies readonly RoomId[];
-const NAMES: Record<RoomId, string> = { savvo: "Savvo", reviva: "Reviva", kinplay: "Kinplay", lab: "The lab" };
+const IDS = ["savvo", "revivaa", "kinplay", "lab"] as const satisfies readonly RoomId[];
+const NAMES: Record<RoomId, string> = { savvo: "Savvo", revivaa: "Revivaa", kinplay: "Kinplay", lab: "The lab" };
 
 type Props = { rooms: Record<RoomId, ReactNode>; dusk: ReactNode; dawn: ReactNode };
 

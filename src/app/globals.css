@@ -107,7 +107,7 @@ button {
   --room: #a8e6cf;
   --room-ink: #0b3527;
 }
-[data-room="reviva"] {
+[data-room="revivaa"] {
   --room: #ffb51f;
   --room-ink: #141217;
 }
@@ -344,7 +344,7 @@ html:not([data-live]) .tabs {
   color: var(--room);
 }
 
-/* Reviva */
+/* Revivaa */
 .quests,
 .post,
 .meetup,
@@ -844,7 +844,7 @@ html:not([data-live]) .room {
   --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='5 5 54 54' fill='%2396dec2'%3E%3Cpath d='M6.165 34.928L24.598 43.343 53.578 17.496A26 26 0 0 0 6.165 34.928Z'/%3E%3Cpath d='M7.409 40.443L25.402 48.657 55.804 21.542A26 26 0 1 1 7.409 40.443Z'/%3E%3C/svg%3E")
     72% 50% / auto 150vh;
 }
-[data-room="reviva"]::before {
+[data-room="revivaa"]::before {
   --paper: radial-gradient(circle 62vh at 74% 100%, #ffc545 99.8%, transparent),
     radial-gradient(circle 98vh at 74% 100%, #ffbd33 99.8%, transparent);
 }
@@ -957,7 +957,7 @@ html:not([data-live]) .room-grid {
   align-items: center;
   will-change: transform, clip-path;
 }
-body:has(.stage:is([data-inside="savvo"], [data-inside="reviva"], [data-inside="kinplay"])) {
+body:has(.stage:is([data-inside="savvo"], [data-inside="revivaa"], [data-inside="kinplay"])) {
   --ui: #15142b;
 }
 

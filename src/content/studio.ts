@@ -5,15 +5,16 @@ export const studio = {
   name: "AfterHours Labs",
   url,
   description:
-    "AfterHours Labs is an indie studio. We make useful apps in the hours after the day job: Savvo, Reviva and Kinplay.",
+    "AfterHours Labs is an indie studio. We make useful apps in the hours after the day job: Savvo, Revivaa and Kinplay.",
   github: "https://github.com/AfterhoursLabss",
 };
 
-export type RoomId = "savvo" | "reviva" | "kinplay" | "lab";
+export type RoomId = "savvo" | "revivaa" | "kinplay" | "lab";
 
 /** Every room is a few chapters. An app's first one is titled with its name. `id` makes a link to it. */
 export type Chapter = { tab: string; title: string; text: string; id?: string };
-type App = { name: string; site: string; code: string; platform: string; chapters: Chapter[] };
+/** `code` is left out while an app's repo is private. */
+type App = { name: string; site: string; code?: string; platform: string; chapters: Chapter[] };
 
 export const apps: Record<Exclude<RoomId, "lab">, App> = {
   savvo: {
@@ -39,15 +40,14 @@ export const apps: Record<Exclude<RoomId, "lab">, App> = {
       },
     ],
   },
-  reviva: {
-    name: "Reviva",
+  revivaa: {
+    name: "Revivaa",
     site: "https://revivaa.itsmani.xyz",
-    code: "https://github.com/manicdon7/reviva",
-    platform: "Android, in closed beta",
+    platform: "Android, or your browser. In closed beta",
     chapters: [
       {
         tab: "Quests",
-        title: "Reviva",
+        title: "Revivaa",
         text: "The social network for side quests: all the things you keep meaning to do. Pick from about 90 activities and get one small quest every day, plus two bigger ones every week.",
       },
       {

@@ -12,7 +12,7 @@ type Leg = { to: number; from: Place; at: Place; hour: number };
 const STEP = 0.8;
 export const CHAPTERS: Record<RoomId, number> = {
   savvo: apps.savvo.chapters.length,
-  reviva: apps.reviva.chapters.length,
+  revivaa: apps.revivaa.chapters.length,
   kinplay: apps.kinplay.chapters.length,
   lab: lab.length,
 };
@@ -28,9 +28,9 @@ const stay = (at: RoomId, hour: number) => {
 leg(2.1, "home", "home", 21.5);
 leg(1.3, "home", "savvo", 22);
 stay("savvo", 22.8);
-leg(1.4, "savvo", "reviva", 23.3);
-stay("reviva", 24.8);
-leg(1.4, "reviva", "kinplay", 25.3);
+leg(1.4, "savvo", "revivaa", 23.3);
+stay("revivaa", 24.8);
+leg(1.4, "revivaa", "kinplay", 25.3);
 stay("kinplay", 26);
 leg(1.4, "kinplay", "lab", 27);
 stay("lab", 28);
