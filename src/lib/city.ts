@@ -181,7 +181,11 @@ export class City {
       const wall = mix(near, sky.haze, b.shade);
       ctx.fillStyle = css(wall);
       ctx.fillRect(b.x, b.y, b.w, b.h);
-      if (b.shade < 0.2) this.roof(b, wall, hour, time);
+      if (b.shade < 0.2) {
+        this.roof(b, wall, hour, time);
+        // On tall screens the front rooftop is out of view, so the cat sits up here.
+        if (this.tall) this.cat(1204, 299, wall, view, time);
+      }
       for (const q of b.wins) {
         if (q.x > right || q.x + q.w < left || q.y > bottom || q.y + q.h < top) continue;
         if (px && q.w > 15) {
@@ -204,7 +208,7 @@ export class City {
       if (r.w * k < 260) this.frame(r, wall);
     }
     this.parapet(near, sky.haze);
-    this.cat(556, 556, mix(near, sky.haze, 0.03), view, time);
+    if (!this.tall) this.cat(556, 556, mix(near, sky.haze, 0.03), view, time);
     this.ground(near, zoom);
   }
 
