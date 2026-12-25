@@ -9,6 +9,8 @@ npm install
 npm run dev
 ```
 
+To try it on a phone, join the same Wi-Fi and open the Network address it prints.
+
 ## How it works
 
 | Where | What |
