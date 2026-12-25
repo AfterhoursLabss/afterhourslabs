@@ -15,6 +15,16 @@ const NAMES: Record<RoomId, string> = { savvo: "Savvo", revivaa: "Revivaa", kinp
 
 type Props = { rooms: Record<RoomId, ReactNode>; dusk: ReactNode; dawn: ReactNode };
 
+/** Shrinks a chapter that is taller than its room, so nothing ends up underneath the dial. */
+function fit(chapter: HTMLElement) {
+  const room = chapter.closest<HTMLElement>(".room")!;
+  const { paddingTop, paddingBottom } = getComputedStyle(room);
+  const space = room.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom);
+  let k = 1;
+  chapter.style.removeProperty("--fit");
+  while (k > 0.5 && chapter.offsetHeight * k > space) chapter.style.setProperty("--fit", (k -= 0.03).toFixed(2));
+}
+
 /**
  * One fixed stage, and a tall empty track that you scroll. Without JavaScript, or with
  * reduced motion, `data-live` is never set and everything reads as a normal page.
@@ -73,8 +83,14 @@ export function Night({ rooms, dusk, dawn }: Props) {
       h = stage.clientHeight;
       city.resize(w, h);
     };
-    const ro = new ResizeObserver(resize);
-    ro.observe(stage);
+    const chapters = [...el.querySelectorAll<HTMLElement>(".chapter")];
+    let fitting = 0;
+    const ro = new ResizeObserver((sizes) => {
+      if (sizes.some((s) => s.target === stage)) resize();
+      cancelAnimationFrame(fitting);
+      fitting = requestAnimationFrame(() => chapters.forEach(fit));
+    });
+    [stage, ...chapters].forEach((x) => ro.observe(x));
     resize();
 
     const frame = (seconds: number) => {
@@ -119,12 +135,12 @@ export function Night({ rooms, dusk, dawn }: Props) {
         city.draw(view, hour, seconds * 1000);
       }
       const labNear = p > stopAt("kinplay");
-      const chapters = Object.fromEntries(IDS.map((id) => [id, chapterAt(id, p)])) as Record<RoomId, number>;
-      const is = `${inside} ${labNear} ${Object.values(chapters)}`;
+      const open = Object.fromEntries(IDS.map((id) => [id, chapterAt(id, p)])) as Record<RoomId, number>;
+      const is = `${inside} ${labNear} ${Object.values(open)}`;
       if (was !== is) {
         was = is;
         stage.dataset.inside = inside ?? "";
-        setPlace((old) => ({ inside, labNear: labNear || old.labNear, chapters }));
+        setPlace((old) => ({ inside, labNear: labNear || old.labNear, chapters: open }));
       }
       const t = clock(hour);
       if (time.textContent !== t) {
@@ -168,6 +184,7 @@ export function Night({ rooms, dusk, dawn }: Props) {
       gsap.ticker.remove(frame);
       ctx.revert();
       ro.disconnect();
+      cancelAnimationFrame(fitting);
       lenis.destroy();
       removeEventListener("pointermove", point);
       document.removeEventListener("pointerleave", leave);
