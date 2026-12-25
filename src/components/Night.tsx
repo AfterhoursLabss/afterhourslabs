@@ -165,6 +165,7 @@ export function Night({ rooms, dusk, dawn }: Props) {
           }, 500);
         was = is;
         stage.dataset.inside = inside ?? "";
+        if (labNear) stage.dataset.near = "lab";
         setPlace((old) => ({ inside, labNear: labNear || old.labNear, chapters: open }));
       }
       const t = clock(hour);

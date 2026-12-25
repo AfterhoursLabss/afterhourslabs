@@ -910,6 +910,10 @@ html:not([data-live]) .room-grid {
 [data-arriving] .stage {
   opacity: 0;
 }
+/* The posters and logos only download once you're on your way up */
+[data-live] .stage:not([data-near]) [data-room="lab"] img {
+  display: none;
+}
 :is(.room, .beat):focus {
   outline: none;
 }
