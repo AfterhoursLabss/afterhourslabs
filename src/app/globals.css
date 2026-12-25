@@ -299,7 +299,7 @@ button {
 .tabs button {
   padding: 8px 0;
   font-weight: 500;
-  opacity: 0.66;
+  opacity: 0.84;
   border-bottom: 2px solid transparent;
   transition: opacity 0.2s;
 }
@@ -654,7 +654,9 @@ html:not([data-live]) .tabs {
   font-weight: 600;
 }
 .saves a {
+  min-width: 24px;
   padding: 6px 0;
+  text-align: center;
 }
 .swatches {
   display: flex;
@@ -820,7 +822,7 @@ html:not([data-live]) .tabs {
 }
 .games [data-on="false"] {
   background: transparent;
-  opacity: 0.4;
+  opacity: 0.82;
 }
 
 .flask {

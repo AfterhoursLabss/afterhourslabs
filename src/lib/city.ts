@@ -76,7 +76,7 @@ const SKY: [number, RGB, RGB, RGB][] = [
   [21, hex("#141330"), hex("#383277"), hex("#24214d")],
   [27, hex("#0e0d22"), hex("#2a2662"), hex("#1d1b40")],
   [28.7, hex("#2a2a66"), hex("#a86f9d"), hex("#38335f")],
-  [30, hex("#5566b8"), hex("#ffc79c"), hex("#6a5f9a")],
+  [30, hex("#4e5fb2"), hex("#ffc79c"), hex("#6a5f9a")],
 ];
 
 function skyAt(hour: number) {
