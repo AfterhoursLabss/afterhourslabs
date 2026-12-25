@@ -44,7 +44,7 @@ export function Meetup() {
       <div className="meetup-info">
         <p aria-live="polite">
           <b>Sunday morning swim</b>
-          <span>{going ? "You’re in. See you at 7 am." : "7 am, one spot left"}</span>
+          <span>{going ? "You’re in. See you at 7." : "7 am, one spot left"}</span>
         </p>
         <button className="ink-button" onClick={() => setGoing(!going)}>
           {going ? "Can’t make it" : "I’m in"}
