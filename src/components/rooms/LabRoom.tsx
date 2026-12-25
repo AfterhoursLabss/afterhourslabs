@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useContext } from "react";
 import { brandKit, lab, studio } from "@/content/studio";
+import { Out } from "../Out";
 import { Place } from "../place";
 import { Chapters } from "./Chapters";
 import { Colours } from "./lab/Colours";
@@ -24,9 +25,9 @@ export function LabRoom() {
       extras={lab.map((c, i) =>
         i === 0 ? (
           <p key={c.tab} className="links">
-            <a className="go" href={studio.github}>
+            <Out className="go" href={studio.github}>
               Follow us on GitHub
-            </a>
+            </Out>
           </p>
         ) : (
           <p key={c.tab} className="links">

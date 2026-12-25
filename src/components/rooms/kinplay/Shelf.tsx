@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { apps } from "@/content/studio";
+import { Out } from "../../Out";
 
 /** Name, address, and the fewest and most people who can play. */
 const GAMES: [string, string, number, number][] = [
@@ -54,9 +55,9 @@ export function Shelf() {
         {GAMES.map(([name, slug, a, b]) => {
           const on = people >= a && people <= b;
           return (
-            <a key={slug} href={`${apps.kinplay.site}/play/${slug}`} data-on={on} inert={!on}>
+            <Out key={slug} href={`${apps.kinplay.site}/play/${slug}`} data-on={on} inert={!on}>
               {name}
-            </a>
+            </Out>
           );
         })}
       </div>

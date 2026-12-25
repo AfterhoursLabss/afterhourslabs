@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { apps } from "@/content/studio";
+import { Out } from "../Out";
 import { Chapters } from "./Chapters";
 
 /** An app's room, with links to the app on its first and last chapters. */
@@ -7,10 +8,10 @@ export function RoomShell({ app, play }: { app: keyof typeof apps; play: ReactNo
   const a = apps[app];
   const links = (
     <p className="links">
-      <a className="go" href={a.site}>
+      <Out className="go" href={a.site}>
         Visit {a.name}
-      </a>
-      {a.code ? <a href={a.code}>See the code</a> : null}
+      </Out>
+      {a.code ? <Out href={a.code}>See the code</Out> : null}
     </p>
   );
   const extras = a.chapters.map((c, i) => (

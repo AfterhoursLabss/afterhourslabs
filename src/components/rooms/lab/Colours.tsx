@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Out } from "../../Out";
 
 const COLOURS = [
   { name: "Ink", hex: "#15142B", dark: true, wide: 2.4 },
@@ -33,15 +34,15 @@ export function Colours() {
       </div>
       <div className="faces">
         <p>
-          <a className="face-display" href="https://fonts.google.com/specimen/Tenor+Sans">
+          <Out className="face-display" href="https://fonts.google.com/specimen/Tenor+Sans">
             Tenor Sans
-          </a>
+          </Out>
           <span>Headlines and the clock</span>
         </p>
         <p>
-          <a className="face-text" href="https://fonts.google.com/specimen/Figtree">
+          <Out className="face-text" href="https://fonts.google.com/specimen/Figtree">
             Figtree
-          </a>
+          </Out>
           <span>Everything else</span>
         </p>
       </div>
