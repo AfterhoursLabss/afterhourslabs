@@ -8,8 +8,9 @@ export type View = [x: number, y: number, width: number];
 type Place = "home" | RoomId;
 type Leg = { to: number; from: Place; at: Place; hour: number };
 
-/** How much of the night one chapter of a room lasts. */
+/** How much of the night one chapter of a room lasts, and one flight between windows. */
 const STEP = 0.8;
+const FLIGHT = 0.9;
 export const CHAPTERS: Record<RoomId, number> = {
   savvo: apps.savvo.chapters.length,
   revivaa: apps.revivaa.chapters.length,
@@ -25,17 +26,17 @@ const stay = (at: RoomId, hour: number) => {
   arrive[at] = end;
   leg(CHAPTERS[at] * STEP, at, at, hour);
 };
-leg(2.1, "home", "home", 21.5);
-leg(1.3, "home", "savvo", 22);
+leg(1.5, "home", "home", 21.5);
+leg(FLIGHT, "home", "savvo", 22);
 stay("savvo", 22.8);
-leg(1.4, "savvo", "revivaa", 23.3);
+leg(FLIGHT, "savvo", "revivaa", 23.3);
 stay("revivaa", 24.8);
-leg(1.4, "revivaa", "kinplay", 25.3);
+leg(FLIGHT, "revivaa", "kinplay", 25.3);
 stay("kinplay", 26);
-leg(1.4, "kinplay", "lab", 27);
+leg(FLIGHT, "kinplay", "lab", 27);
 stay("lab", 28);
-leg(1.6, "lab", "home", 30);
-leg(0.5, "home", "home", 30);
+leg(1, "lab", "home", 30);
+leg(0.4, "home", "home", 30);
 
 export const NIGHT = end;
 

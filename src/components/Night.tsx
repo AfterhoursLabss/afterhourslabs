@@ -58,12 +58,12 @@ export function Night({ rooms, dusk, dawn }: Props) {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".track", start: "top top", end: "bottom bottom", scrub: true } });
       tl.to(now, { p: NIGHT, duration: NIGHT }, 0)
-        .to("[data-beat='0']", { autoAlpha: 0, y: -40, duration: 0.3 }, 0.35)
-        .fromTo("[data-beat='1']", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.65)
-        .to("[data-beat='1']", { autoAlpha: 0, y: -40, duration: 0.25 }, 1.15)
-        .fromTo("[data-beat='2']", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 1.4)
-        .to("[data-beat='2']", { autoAlpha: 0, duration: 0.25 }, 2.2)
-        .fromTo("[data-beat='3']", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4 }, NIGHT - 0.8);
+        .to("[data-beat='0']", { autoAlpha: 0, y: -40, duration: 0.2 }, 0.22)
+        .fromTo("[data-beat='1']", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.17 }, 0.42)
+        .to("[data-beat='1']", { autoAlpha: 0, y: -40, duration: 0.17 }, 0.84)
+        .fromTo("[data-beat='2']", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.17 }, 1.01)
+        .to("[data-beat='2']", { autoAlpha: 0, duration: 0.2 }, 1.52)
+        .fromTo("[data-beat='3']", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.3 }, NIGHT - 0.6);
       gsap.to(opening, { v: 1, duration: 1.5, ease: "power3.out", delay: 0.15 });
       gsap.from("[data-beat='0'] > *", { y: 28, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.09, delay: 0.5 });
     }, el);
