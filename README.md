@@ -19,7 +19,10 @@ npm run dev
 | `src/components/Night.tsx` | Ties scrolling (Lenis and GSAP) to the timeline and flies through the windows. |
 | `src/components/rooms/` | One room per app, split into chapters you scroll through. Each chapter has its own thing to play with (Framer Motion). |
 | `brand/` | Draws the posters, banners and link preview from the same city. `node brand/render.mjs` rebuilds them into `public/brand` (needs Chrome). |
+| `src/app/not-found.tsx` | The page for addresses that don't exist: the city at 04:04. |
 | `src/components/Flask.tsx` | The liquid in the lab. It only downloads when you get close. |
+
+Every room has its own link: `/#savvo`, `/#revivaa`, `/#kinplay`, `/#lab` and `/#brand`. The address updates as you scroll, so you can copy it from any room.
 
 With reduced motion turned on, or without JavaScript, the site reads as a normal page.
 
