@@ -13,6 +13,9 @@ import { NIGHT, chapterAt, clock, hourAt, smooth, stopAt, viewAt } from "@/lib/n
 const IDS = ["savvo", "revivaa", "kinplay", "lab"] as const satisfies readonly RoomId[];
 const NAMES: Record<RoomId, string> = { savvo: "Savvo", revivaa: "Revivaa", kinplay: "Kinplay", lab: "The lab" };
 
+/** Every place with a link of its own, like /#revivaa. */
+const LINKS = new Map<string, number>([...IDS.map((id) => [id, stopAt(id)] as const), ["brand", stopAt("lab", 1)]]);
+
 type Props = { rooms: Record<RoomId, ReactNode>; dusk: ReactNode; dawn: ReactNode };
 
 /** Shrinks a chapter that is taller than its room, so nothing ends up underneath the dial. */
@@ -56,13 +59,28 @@ export function Night({ rooms, dusk, dawn }: Props) {
     let w = 0;
     let h = 0;
     let was = "";
+    let naming = 0;
 
     const lenis = new Lenis({ lerp: 0.11 });
     lenis.on("scroll", ScrollTrigger.update);
 
-    const goTo = (p: number, seconds = 1.8) => {
+    /** Travels to a moment. On arrival the keyboard moves there too, so Tab carries on from the new place. */
+    const goTo = (p: number, seconds = 1.8, from?: HTMLElement) => {
       const max = document.documentElement.scrollHeight - innerHeight;
-      lenis.scrollTo((p / NIGHT) * max, { duration: seconds, easing: (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2) });
+      lenis.scrollTo((p / NIGHT) * max, {
+        duration: seconds,
+        easing: (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2),
+        onComplete: () =>
+          setTimeout(() => {
+            document.documentElement.removeAttribute("data-arriving");
+            const here = panels.find((x) => !x.inert) ?? $("[data-beat='0']");
+            if (!from || !here.contains(from)) here.focus({ preventScroll: true });
+          }, 60),
+      });
+    };
+    const follow = () => {
+      const p = LINKS.get(location.hash.slice(1));
+      if (p !== undefined) goTo(p);
     };
 
     const ctx = gsap.context(() => {
@@ -99,7 +117,7 @@ export function Night({ rooms, dusk, dawn }: Props) {
       const hour = hourAt(p);
       const view = viewAt(p, city.places);
       const atHome = smooth(view[2] / city.places.home[2], 0.72, 0.95);
-      let inside: RoomId | null = null;
+      let inside = null as RoomId | null;
 
       IDS.forEach((id, i) => {
         const r = city.project(LIT[id], view);
@@ -138,6 +156,13 @@ export function Night({ rooms, dusk, dawn }: Props) {
       const open = Object.fromEntries(IDS.map((id) => [id, chapterAt(id, p)])) as Record<RoomId, number>;
       const is = `${inside} ${labNear} ${Object.values(open)}`;
       if (was !== is) {
+        // The address follows along, so it can be copied, and Back returns to the room you left.
+        clearTimeout(naming);
+        const link = inside ? `#${inside === "lab" && open.lab ? "brand" : inside}` : "";
+        if (was)
+          naming = window.setTimeout(() => {
+            if (location.hash !== link) history.replaceState(null, "", link || location.pathname + location.search);
+          }, 500);
         was = is;
         stage.dataset.inside = inside ?? "";
         setPlace((old) => ({ inside, labNear: labNear || old.labNear, chapters: open }));
@@ -162,9 +187,9 @@ export function Night({ rooms, dusk, dawn }: Props) {
     const leave = () => (city.pointer = null);
     const jump = (e: MouseEvent) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>("[data-goto]");
-      if (!b) return;
+      if (!b || e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      goTo(Number(b.dataset.goto), Number(b.dataset.seconds ?? 1.8));
+      goTo(Number(b.dataset.goto), Number(b.dataset.seconds ?? 1.8), b);
     };
 
     dial.addEventListener("input", drag);
@@ -172,12 +197,15 @@ export function Night({ rooms, dusk, dawn }: Props) {
     addEventListener("pointermove", point, { passive: true });
     document.addEventListener("pointerleave", leave);
     document.addEventListener("click", jump);
+    addEventListener("hashchange", follow);
     gsap.ticker.add(frame);
     gsap.ticker.lagSmoothing(0);
     // The canvas can't redraw itself when the font arrives, so start once it has.
+    const link = LINKS.get(location.hash.slice(1));
     document.fonts.ready.then(() => {
       ScrollTrigger.refresh();
-      if (location.hash === "#brand") goTo(stopAt("lab", 1), 0.01);
+      if (link === undefined) document.documentElement.removeAttribute("data-arriving");
+      else goTo(link, 0.01);
     });
 
     return () => {
@@ -185,12 +213,14 @@ export function Night({ rooms, dusk, dawn }: Props) {
       ctx.revert();
       ro.disconnect();
       cancelAnimationFrame(fitting);
+      clearTimeout(naming);
       lenis.destroy();
       removeEventListener("pointermove", point);
       document.removeEventListener("pointerleave", leave);
       dial.removeEventListener("input", drag);
       dial.removeEventListener("change", drop);
       document.removeEventListener("click", jump);
+      removeEventListener("hashchange", follow);
     };
   }, []);
 
@@ -201,7 +231,7 @@ export function Night({ rooms, dusk, dawn }: Props) {
       <div className="track" style={{ height: `${Math.round(NIGHT * 86 + 100)}svh` }} aria-hidden />
       <main className="stage">
         <canvas className="city" aria-hidden />
-        <div className="beat" data-beat="0">
+        <div className="beat" data-beat="0" tabIndex={-1}>
           {dusk}
         </div>
         <p className="beat" data-beat="1">
@@ -211,12 +241,12 @@ export function Night({ rooms, dusk, dawn }: Props) {
           Three lights stay on.
         </p>
         {IDS.map((id) => (
-          <button key={id} className="tag" data-tag={id} data-goto={stopAt(id)}>
+          <a key={id} className="tag" href={`#${id}`} data-tag={id} data-goto={stopAt(id)}>
             <span>{NAMES[id]}</span>
-          </button>
+          </a>
         ))}
         {IDS.map((id) => (
-          <section key={id} className="room" data-room={id} aria-label={NAMES[id]}>
+          <section key={id} id={id} className="room" data-room={id} aria-label={NAMES[id]} tabIndex={-1}>
             {rooms[id]}
           </section>
         ))}
@@ -230,9 +260,9 @@ export function Night({ rooms, dusk, dawn }: Props) {
         </span>
         <div className="dial-line">
           {IDS.map((id) => (
-            <button key={id} data-goto={stopAt(id)} style={{ left: `${(stopAt(id) / NIGHT) * 100}%` }}>
+            <a key={id} href={`#${id}`} data-goto={stopAt(id)} style={{ left: `${(stopAt(id) / NIGHT) * 100}%` }}>
               {id === "lab" ? "Lab" : NAMES[id]}
-            </button>
+            </a>
           ))}
           <i className="dial-moon" aria-hidden />
           <input type="range" min={0} max={NIGHT} step={0.05} defaultValue={0} aria-label="Move through the night" />

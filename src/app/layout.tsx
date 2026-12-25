@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#15142b" };
 
 // Runs before the first paint, so the page never flashes from one layout to the other.
-const LIVE = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-live","");history.scrollRestoration="manual"}`;
+const LIVE = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.setAttribute("data-live","");if(location.hash)d.setAttribute("data-arriving","");history.scrollRestoration="manual"}`;
 
 // Some browser extensions write `bis_` attributes into the page before React starts, which React
 // then reports as a hydration mismatch. Only needed while developing: visitors never see that warning.

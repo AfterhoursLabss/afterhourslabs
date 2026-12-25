@@ -901,6 +901,16 @@ html:not([data-live]) .room-grid {
   inset: 0;
   overflow: clip;
 }
+/* Coming in on a room's own link: nothing shows until you are inside */
+[data-live] .stage {
+  transition: opacity 0.6s;
+}
+[data-arriving] .stage {
+  opacity: 0;
+}
+:is(.room, .beat):focus {
+  outline: none;
+}
 [data-live] .city {
   position: absolute;
   inset: 0;
@@ -1024,7 +1034,7 @@ body:has(.stage:is([data-inside="savvo"], [data-inside="revivaa"], [data-inside=
   background: currentColor;
   opacity: 0.45;
 }
-.dial-line button {
+.dial-line a {
   position: absolute;
   z-index: 2;
   bottom: 18px;
@@ -1034,7 +1044,7 @@ body:has(.stage:is([data-inside="savvo"], [data-inside="revivaa"], [data-inside=
   font-weight: 500;
   white-space: nowrap;
 }
-.dial-line button::after {
+.dial-line a::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -1227,7 +1237,7 @@ body:has(.stage:is([data-inside="savvo"], [data-inside="revivaa"], [data-inside=
   .dial-time {
     font-size: 24px;
   }
-  .dial-line button {
+  .dial-line a {
     font-size: 12px;
     padding: 4px 2px;
   }
@@ -1600,7 +1610,7 @@ body:has(.stage:is([data-inside="savvo"], [data-inside="revivaa"], [data-inside=
   .dial-time {
     font-size: 22px;
   }
-  .dial-line button {
+  .dial-line a {
     font-size: 12px;
   }
 
@@ -1894,7 +1904,7 @@ body:has(.stage:is([data-inside="savvo"], [data-inside="revivaa"], [data-inside=
     gap: 11px;
     font-size: 14px;
   }
-  .dial-line button {
+  .dial-line a {
     font-size: 11px;
   }
   .people {
