@@ -87,6 +87,9 @@ function skyAt(hour: number) {
   return { top: mix(a[1], b[1], t), low: mix(a[2], b[2], t), haze: mix(a[3], b[3], t) };
 }
 
+/** The colour at the very top of the sky. */
+export const skyTop = (hour: number) => css(skyAt(hour).top);
+
 export class City {
   private world = build();
   private ctx: CanvasRenderingContext2D;

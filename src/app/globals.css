@@ -1039,6 +1039,26 @@ main.asleep .beat {
   }
 }
 
+/* Thin strips at the screen's edges, where iPhone Safari looks for the colour of its bars */
+.bars {
+  display: none;
+}
+@supports (-webkit-touch-callout: none) {
+  [data-live] .bars {
+    display: block;
+  }
+}
+.bars i {
+  position: fixed;
+  z-index: 31;
+  inset: 0 0 auto;
+  height: 6px;
+  pointer-events: none;
+}
+.bars i:last-child {
+  inset: auto 0 0;
+}
+
 /* The moon you can drag through the night */
 .dial {
   position: fixed;

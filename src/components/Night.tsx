@@ -6,7 +6,7 @@ import Lenis from "lenis";
 import { LazyMotion, domAnimation } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { RoomId } from "@/content/studio";
-import { City, LIT } from "@/lib/city";
+import { City, LIT, skyTop } from "@/lib/city";
 import { Place } from "./place";
 import { NIGHT, chapterAt, clock, hourAt, smooth, stopAt, viewAt } from "@/lib/night";
 
@@ -59,7 +59,22 @@ export function Night({ rooms, dusk, dawn }: Props) {
     let w = 0;
     let h = 0;
     let was = "";
+    let mood = "";
     let naming = 0;
+    const walls = panels.map((x) => getComputedStyle(x).backgroundColor);
+    const theme = document.querySelector<HTMLMetaElement>("meta[name='theme-color']");
+
+    /** Phones colour their own bars to match the page. Safari only looks again when it finds a new element there. */
+    const tint = (top: string, bottom: string) => {
+      if (theme) theme.content = top;
+      $(".bars").replaceChildren(
+        ...[top, bottom].map((colour) => {
+          const bar = document.createElement("i");
+          bar.style.background = colour;
+          return bar;
+        }),
+      );
+    };
 
     const lenis = new Lenis({ lerp: 0.11 });
     lenis.on("scroll", ScrollTrigger.update);
@@ -151,6 +166,12 @@ export function Night({ rooms, dusk, dawn }: Props) {
       if (!inside) {
         city.intro = opening.v;
         city.draw(view, hour, seconds * 1000);
+      }
+      const feel = inside ?? String(Math.round(hour * 6));
+      if (mood !== feel) {
+        mood = feel;
+        const wall = inside && walls[IDS.indexOf(inside)];
+        tint(wall || skyTop(hour), wall || "#100f24");
       }
       const labNear = p > stopAt("kinplay");
       const open = Object.fromEntries(IDS.map((id) => [id, chapterAt(id, p)])) as Record<RoomId, number>;
@@ -255,6 +276,7 @@ export function Night({ rooms, dusk, dawn }: Props) {
           {dawn}
         </div>
       </main>
+      <div className="bars" aria-hidden />
       <div className="dial">
         <span className="dial-time" aria-hidden>
           18:00
