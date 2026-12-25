@@ -1,5 +1,6 @@
 /** The city: a small world drawn on one canvas, so it stays sharp at any zoom. */
 import type { RoomId } from "@/content/studio";
+import { Birds } from "./birds";
 import { clamp, clock, smooth, type View } from "./night";
 
 type RGB = [number, number, number];
@@ -96,6 +97,8 @@ export class City {
   private w = 0;
   private h = 0;
   private dpr = 1;
+  private birds = new Birds();
+  private gaze = 0;
   pointer: { x: number; y: number } | null = null;
   /** 0 to 1 while the page opens. */
   intro = 1;
@@ -163,6 +166,7 @@ export class City {
     this.sun(hour);
     this.digits(hour, zoom);
     this.moon(hour, night);
+    this.morning(hour, zoom, time);
 
     ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (w / 2 - view[0] * k), dpr * (h / 2 - view[1] * k));
     const left = view[0] - view[2] / 2;
@@ -199,7 +203,8 @@ export class City {
       ctx.fillRect(r.x, r.y, r.w, r.h);
       if (r.w * k < 260) this.frame(r, wall);
     }
-    this.parapet(near, sky.haze, time);
+    this.parapet(near, sky.haze);
+    this.cat(556, 556, mix(near, sky.haze, 0.03), view, time);
     this.ground(near, zoom);
   }
 
@@ -248,26 +253,50 @@ export class City {
     ctx.fill();
   }
 
-  /** The dark rooftop in front, where the words sit. A cat keeps it company. */
-  private parapet(near: RGB, haze: RGB, time: number) {
+  /** The dark rooftop in front, where the words sit. */
+  private parapet(near: RGB, haze: RGB) {
     const { ctx } = this;
     ctx.fillStyle = css(mix(near, haze, 0.03));
     ctx.fillRect(-900, 568, 1500, 1000);
     ctx.fillRect(-900, 556, 1512, 14);
+  }
+
+  /** Birds, once the sun is on its way. They fly in front of the clock and behind the buildings. */
+  private morning(hour: number, zoom: number, time: number) {
+    const light = smooth(hour, 28.9, 29.6) * (1 - smooth(zoom, 0.2, 0.9));
+    if (light <= 0) return this.birds.leave();
+    const { ctx, w, h, tall } = this;
+    ctx.fillStyle = css(hex("#211d45"), 0.92 * light);
+    this.birds.draw(ctx, w, h, h * (tall ? 0.1 : 0.12), h * (tall ? 0.19 : 0.42), time, this.pointer);
+  }
+
+  /** It keeps the studio company, and watches the birds go by. */
+  private cat(x: number, y: number, fur: RGB, view: View, time: number) {
+    const { ctx, w } = this;
+    const { at } = this.birds;
+    const seen = at ? clamp((at.x - ((x - view[0]) * w) / view[2] - w / 2) / (w * 0.3), -1, 1) : 0;
+    this.gaze += (seen - this.gaze) * 0.06;
+    ctx.fillStyle = css(fur);
     ctx.save();
-    ctx.translate(556, 556);
+    ctx.translate(x, y);
     ctx.beginPath();
     ctx.ellipse(0, -13, 11, 15, 0, 0, 7);
-    ctx.ellipse(-5, -31, 8.5, 7.5, 0, 0, 7);
+    ctx.fill();
+    ctx.save();
+    ctx.translate(-5 + this.gaze * 5, -31 - Math.abs(this.gaze) * 1.5);
+    ctx.rotate(this.gaze * 0.18);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 8.5, 7.5, 0, 0, 7);
     ctx.fill();
     ctx.beginPath();
-    ctx.moveTo(-13, -33);
-    ctx.lineTo(-12, -43);
-    ctx.lineTo(-6, -37);
-    ctx.lineTo(-3, -37.5);
-    ctx.lineTo(1.5, -43);
-    ctx.lineTo(3, -32);
+    ctx.moveTo(-8, -2);
+    ctx.lineTo(-7, -12);
+    ctx.lineTo(-1, -6);
+    ctx.lineTo(2, -6.5);
+    ctx.lineTo(6.5, -12);
+    ctx.lineTo(8, -1);
     ctx.fill();
+    ctx.restore();
     ctx.strokeStyle = ctx.fillStyle;
     ctx.lineWidth = 4;
     ctx.lineCap = "round";

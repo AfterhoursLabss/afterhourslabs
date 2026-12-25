@@ -205,8 +205,17 @@ export function Night({ rooms, dusk, dawn }: Props) {
       lenis.scrollTo((Number(dial.value) / NIGHT) * max, { lerp: 0.16 });
     };
     const drop = () => (dragging = false);
-    const point = (e: PointerEvent) => (city.pointer = { x: e.clientX, y: e.clientY });
-    const leave = () => (city.pointer = null);
+    let lifted = 0;
+    const forget = () => (city.pointer = null);
+    const point = (e: PointerEvent) => {
+      city.pointer = { x: e.clientX, y: e.clientY };
+      // A finger leaves no cursor behind, so its touch lingers for a moment and then goes.
+      clearTimeout(lifted);
+      if (e.pointerType === "touch") lifted = window.setTimeout(forget, 900);
+    };
+    const leave = (e: PointerEvent) => {
+      if (e.pointerType !== "touch") forget();
+    };
     const jump = (e: MouseEvent) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>("[data-goto]");
       if (!b || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -217,6 +226,7 @@ export function Night({ rooms, dusk, dawn }: Props) {
     dial.addEventListener("input", drag);
     dial.addEventListener("change", drop);
     addEventListener("pointermove", point, { passive: true });
+    addEventListener("pointerdown", point, { passive: true });
     document.addEventListener("pointerleave", leave);
     document.addEventListener("click", jump);
     addEventListener("hashchange", follow);
@@ -237,7 +247,9 @@ export function Night({ rooms, dusk, dawn }: Props) {
       cancelAnimationFrame(fitting);
       clearTimeout(naming);
       lenis.destroy();
+      clearTimeout(lifted);
       removeEventListener("pointermove", point);
+      removeEventListener("pointerdown", point);
       document.removeEventListener("pointerleave", leave);
       dial.removeEventListener("input", drag);
       dial.removeEventListener("change", drop);

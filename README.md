@@ -16,6 +16,7 @@ npm run dev
 | `src/content/studio.ts` | Names, links and every chapter's words. Start here to change what the site says. |
 | `src/lib/night.ts` | The timeline. The time, the camera and the open room all come from one number, `p`. |
 | `src/lib/city.ts` | The skyline, sky, clock and windows, drawn on one canvas. |
+| `src/lib/birds.ts` | The flock at sunrise. Every flight is different, and they scatter if you get close. |
 | `src/components/Night.tsx` | Ties scrolling (Lenis and GSAP) to the timeline and flies through the windows. |
 | `src/components/rooms/` | One room per app, split into chapters you scroll through. Each chapter has its own thing to play with (Framer Motion). |
 | `brand/` | Draws the posters, banners and link preview from the same city. `node brand/render.mjs` rebuilds them into `public/brand` (needs Chrome). |
