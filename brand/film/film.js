@@ -270,7 +270,7 @@ function morning(c, b) {
 }
 
 /* ---- the time, kept at the bottom of every room ---- */
-const INKS = [[0, COPY.savvo.ink], [35, COPY.revivaa.ink], [51.6, COPY.revivaa.ink], [51.9, COPY.kinplay.ink], [67.4, COPY.kinplay.ink], [67.6, CREAM], [99, CREAM]].map(([b, h]) => [b, hex(h)]);
+const INKS = [[0, COPY.savvo.ink], [35, COPY.revivaa.ink], [51.4, COPY.revivaa.ink], [51.5, CREAM], [51.95, CREAM], [52.06, COPY.kinplay.ink], [67.42, COPY.kinplay.ink], [67.5, CREAM], [99, CREAM]].map(([b, h]) => [b, hex(h)]);
 function dial(c, b) {
   const show = smooth(b, 20.8, 21.6) * (1 - smooth(b, 30.7, 31.3)) + smooth(b, 36.9, 37.7) * (1 - smooth(b, 84.9, 85.5));
   if (show <= 0) return;
