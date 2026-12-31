@@ -52,8 +52,16 @@ def picture(name, path, rough=0.35, coat=0, glow=0, alpha=False):
 
 def phone(ui):
     met = plain('phone', (0.03, 0.031, 0.036), 0.3, metal=0.9)
-    scr = picture('ui', ui, 0.05, glow=1.55)
+    scr = picture('ui', ui, 0.05, glow=1.0)
     scr.b.inputs['Specular IOR Level'].default_value = 0.6
+    scr.img.image.colorspace_settings.name = 'AgX Base sRGB'
+    scr.set(
+        Emission_Color=scr.add(
+            'HueSaturation',
+            {'Color': scr.add('Gamma', {0: scr.img.outputs[0], 1: 0.8}).outputs[0], 'Saturation': 0.96}
+        ).outputs[0],
+        Emission_Strength=0.18 ** 0.2 / 2 ** 0.28
+    )
     blk = plain('bezel', (0.002, 0.002, 0.003), 0.05)
     o = slab('phone', 0.0768, 0.1655, 0.0082, 0.0118, met, 0.0024, seg=5)
     g = slab('glass', 0.0742, 0.1629, 0.0003, 0.0102, blk, 0, z=0.0082)
