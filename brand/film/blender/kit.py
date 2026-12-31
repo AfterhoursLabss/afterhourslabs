@@ -31,9 +31,7 @@ def reset(w=1920, h=1080, spp=64, fps=24):
     c.device = 'GPU'
     c.samples = spp
     c.use_auto_tile = False
-    c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.05
-    c.adaptive_min_samples = 10
+    c.use_adaptive_sampling = False  # stopping early on clean pixels leaves squiggles in dark, blurred wood
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
     c.denoising_prefilter = 'FAST'
