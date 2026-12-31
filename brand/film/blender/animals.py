@@ -107,13 +107,15 @@ def paw():
     """Front leg and white-mittened paw. The origin is the toes; the leg goes up and back (+y, +z)."""
     (dy, dz) = (0.8, 0.6)
     P = [(0, 0.004, 0.0035, 0.015, 0.015, 0.0108), (0, 0.018, 0.01, 0.0128, 0.014, 0.0118)]
-    P += [(x, -0.0135 + abs(x) * 0.36, -0.001, 0.0058, 0.0088, 0.0076) for x in (-0.0125, -0.0043, 0.0043, 0.0125)]
+    P += [(
+        x, -0.014 + abs(x) * 0.36, -0.001, 0.0053, 0.009, 0.0076
+    ) for x in (-0.0127, -0.0043, 0.0043, 0.0127)] + [(0, -0.004, 0.003, 0.0135, 0.0095, 0.0085)]
     for i in range(20):
         d = 0.022 + 0.0125 * i
         P.append((
             0, d * dy + 0.004, d * dz + 0.002, 0.0112 + 0.00036 * i, 0.0122 + 0.0004 * i, 0.0122 + 0.0004 * i
         ))
-    me = blob(P, 0.001, 5)
+    me = blob(P, 0.0009, 5)
     sk = N('skin')
     c = sk.add('SeparateXYZ', {'Vector': sk.add('TexCoord').outputs['Object']})
     sk.set(
@@ -130,11 +132,17 @@ def paw():
 
     def length(p):
         a = np.clip(p[:, 1] / 0.034, 0, 1)
-        return 0.0019 + 0.0078 * a ** 1.3
+        return 0.0018 + 0.0079 * a ** 1.3
 
     gaps = lambda p: np.zeros(len(p), bool)
+    # the dark lines between the toes
     fl = lambda p: np.tile(np.array([0, -dy, -dz * 0.75]), (len(p), 1))
-    wh = lambda p: 1 / (1 + np.exp((p[:, 1] - 0.04 + 0.006 * np.sin(p[:, 0] * 420)) / 0.0016))
+    cut = lambda p: sum((np.exp(-((p[:, 0] - g) / 0.0007) ** 2) for g in (
+        -0.0085, 0, 0.0085
+    ))) * (1 / (1 + np.exp((p[:, 1] + 0.001) / 0.0012)))
+    wh = lambda p: 1 / (1 + np.exp((p[:, 1] - 0.04 + 0.006 * np.sin(p[:, 0] * 420)) / 0.0016)) * (1 - 0.72 * np.clip(
+        cut(p), 0, 1
+    ))
     furry(me, 60000, length, fl, white=wh).parent = e
     return e
 
