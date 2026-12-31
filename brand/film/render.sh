@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 width=${1:-1920}
-samples=${2:-22}
+samples=${2:-14}
 blender=${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}
 python=${PYTHON:-$(ls /Applications/Blender.app/Contents/Resources/*/python/bin/python3.* | head -1)} # it has numpy
 frames=$PWD/work/frames-$width
@@ -15,7 +15,8 @@ python3 sound/fetch.py
 [ -f work/tex/wordmark.json ] || node $(node -p 'globalThis.WebSocket ? "" : "--experimental-websocket"') art.mjs
 if [ ! -f work/tex/phone/120.jpg ]; then
   mkdir -p work/tex/phone
-  ffmpeg -loglevel error -y -i savvo-screen.mp4 -q:v 2 work/tex/phone/%03d.jpg
+  # full colour detail (4:4:4): the usual half-size colour makes the icons blocky up close
+  ffmpeg -loglevel error -y -i savvo-screen.mp4 -q:v 2 -vf "scale=flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix=bt709:out_color_matrix=bt601:out_range=pc,format=yuvj444p" work/tex/phone/%03d.jpg
 fi
 [ -f work/contacts.json ] || "$blender" -b --factory-startup --python blender/contacts.py | grep EVENTS
 
