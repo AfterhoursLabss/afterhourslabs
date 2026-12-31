@@ -34,7 +34,7 @@ await tab.js(`Promise.all(["500 20px Figtree", "700 20px Figtree", "800 20px Fig
   .map((f) => document.fonts.load(f))).then(() => document.fonts.ready).then(() => 1)`);
 
 for (let i = 0; i < covers.length; i++) {
-  const clip = { x: (i % 4) * 640, y: Math.floor(i / 4) * 400, width: 640, height: 400, scale: 1 };
+  const clip = { x: (i % 4) * 640, y: Math.floor(i / 4) * 400, width: 640, height: 400, scale: 2 };
   const shot = await tab.cmd("Page.captureScreenshot", { format: "png", clip });
   writeFileSync(join(OUT, "covers", `${String(i).padStart(2, "0")}.png`), Buffer.from(shot.data, "base64"));
 }
