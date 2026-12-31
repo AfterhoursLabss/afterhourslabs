@@ -42,7 +42,7 @@ export const apps: Record<Exclude<RoomId, "lab">, App> = {
   },
   revivaa: {
     name: "Revivaa",
-    site: "https://revivaa.itsmani.xyz",
+    site: "https://revivaa.afterhourslabs.space",
     platform: "Android, or your browser. In closed beta",
     chapters: [
       {
