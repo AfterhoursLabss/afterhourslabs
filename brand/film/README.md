@@ -28,6 +28,7 @@ where it stopped. It needs macOS with Blender 5.3, Google Chrome, ffmpeg and Nod
 | `sound/mix.py` | The music edit and every sound effect |
 | `sound/recordings.json` | Which recordings are used, and for what |
 | `art.mjs` | The game cards, the passport, the stamp and the wordmark |
+| `phone.sh`, `phone/` | Films Savvo's screen for the phone, `savvo-screen.mp4` |
 | `finish.sh` | Colour, grain and loudness |
 
 To look at a few frames without rendering the film:
@@ -36,5 +37,6 @@ To look at a few frames without rendering the film:
 blender -b --factory-startup --python brand/film/blender/still.py -- 960 24 End:gap@48.9,50.4
 ```
 
-The names, payments and amounts are made up. The phone shows Savvo itself, filmed
-from the app's own code as it was on 31 December 2026. If Savvo's look changes, `savvo-screen.mp4` needs filming again.
+The phone shows Savvo itself, filmed from the app's own code as it was on 31 December 2026. When Savvo's look changes,
+`./brand/film/phone.sh` films its newest version (this one also needs Flutter); then render again. The names, payments and
+amounts are made up.
