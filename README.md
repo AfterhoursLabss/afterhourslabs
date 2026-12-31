@@ -22,6 +22,7 @@ To try it on a phone, join the same Wi-Fi and open the Network address it prints
 | `src/components/Night.tsx` | Ties scrolling (Lenis and GSAP) to the timeline and flies through the windows. |
 | `src/components/rooms/` | One room per app, split into chapters you scroll through. Each chapter has its own thing to play with (Framer Motion). |
 | `brand/` | Draws the posters, banners and link preview from the same city. `node brand/render.mjs` rebuilds them into `public/brand` (needs Chrome). |
+| `brand/film/` | The launch film, drawn and scored in code. [How to render it](brand/film/README.md). |
 | `src/app/not-found.tsx` | The page for addresses that don't exist: the city at 04:04. |
 | `src/components/Flask.tsx` | The liquid in the lab. It only downloads when you get close. |
 
