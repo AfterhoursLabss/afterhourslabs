@@ -1,13 +1,13 @@
 #!/bin/bash
 # Makes the whole film. Stop it whenever you like: run it again and it carries on where it stopped.
 #
-#   ./render.sh            4K, about four hours on an M4
-#   ./render.sh 1920 14    full HD, a bit over an hour
-#   ./render.sh 480 6      small and rough, a few minutes
+#   ./render.sh          full HD, a bit over an hour on an M4
+#   ./render.sh 3840 6   4K, about four hours
+#   ./render.sh 480 6    small and rough, a few minutes
 set -euo pipefail
 cd "$(dirname "$0")"
-width=${1:-3840}
-samples=${2:-6}
+width=${1:-1920}
+samples=${2:-14}
 height=$((width * 9 / 16))
 blender=${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}
 python=${PYTHON:-$(ls /Applications/Blender.app/Contents/Resources/*/python/bin/python3.* | head -1)} # it has numpy
@@ -34,6 +34,3 @@ done
 "$python" check.py "$frames"
 "$python" sound/mix.py work/sound.wav
 ./finish.sh "$frames" work/sound-mix.wav "out/afterhours-labs-launch-film-${height}p.mp4" $height
-if [ $height -gt 1080 ]; then # a smaller copy, for places that don't take 4K
-  ./finish.sh "$frames" work/sound-mix.wav out/afterhours-labs-launch-film-1080p.mp4 1080
-fi

@@ -7,10 +7,10 @@ Everything on the desk is modelled in code and rendered in [Blender](https://www
 recording: a real orchestra and real objects, all free to use. [Credits](CREDITS.md).
 
 ```sh
-npm run build                    # once: the film uses the website's font
-./brand/film/render.sh           # 4K, about four hours on an M4
-./brand/film/render.sh 1920 14   # full HD, a bit over an hour
-./brand/film/render.sh 480 6     # small and rough, a few minutes
+npm run build                   # once: the film uses the website's font
+./brand/film/render.sh          # full HD, a bit over an hour on an M4
+./brand/film/render.sh 3840 6   # 4K, about four hours
+./brand/film/render.sh 480 6    # small and rough, a few minutes
 ```
 
 It saves to `brand/film/out/`, which git ignores. You can stop it whenever you like: run it again and it carries on
