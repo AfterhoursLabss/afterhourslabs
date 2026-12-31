@@ -1,0 +1,24 @@
+{
+  "music": [
+    {"id": "mountain-king", "item": "MusopenCollectionAsFlac", "file": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-04-InTheHallOfTheMountainKing.flac", "for": "almost all of it"},
+    {"id": "morning", "item": "MusopenCollectionAsFlac", "file": "Greig_PeerGynt/EdvardGrieg-PeerGyntSuiteNo.1Op.46-01-Morning.flac", "for": "the last five seconds"}
+  ],
+  "sfx": [
+    {"id": "R22-29", "item": "Red_Library_Foley_Props_2", "file": "R22-29-Wood Sticks - Foley.wav", "for": "every domino's click"},
+    {"id": "R22-35", "item": "Red_Library_Foley_Props_4", "file": "R22-35-Wood Foley - Hollow Flat Surface.wav", "for": "the weight behind each domino"},
+    {"id": "R17-43", "item": "Red_Library_Foley_Props_4", "file": "R17-43-Card Game.wav", "for": "Kinplay's cards"},
+    {"id": "R19-09", "item": "Red_Library_Foley_Props_2", "file": "R19-09-Putting Objects onto Wooden Table.wav", "for": "the stamp, the ruler, the paw's tap"},
+    {"id": "R19-10", "item": "Red_Library_Foley_Props_2", "file": "R19-10-Sheet of Paper Movement and Crumple.wav", "for": "the page under the stamp"},
+    {"id": "R22-37", "item": "Red_Library_Foley_Props_3", "file": "R22-37-Wooden Drawer Slide and Close.wav", "for": "the ball rolling, the stamp's thud, the domino sliding in"},
+    {"id": "R12-47", "item": "Red_Library_Foley_Props_1", "file": "R12-47-Hit or Hammer Wood.wav", "for": "the stamp settling"},
+    {"id": "R17-44", "item": "Red_Library_Foley_Props_4", "file": "R17-44-Pool Game.wav", "for": "the ball meeting the stamp, the die"},
+    {"id": "R15-81", "item": "Red_Library_Foley_Props_1", "file": "R15-81-Metal Clanking Coins.wav", "for": "the coin"},
+    {"id": "R28-32", "item": "Red_Library_Foley_Props_5", "file": "R28-32-Bottles Moving on Wood Surface.wav", "for": "the phone's glass, the lamp"},
+    {"id": "R01-49", "item": "Red_Library_Animals_Misc", "file": "R01-49-Crisp Crickets.wav", "for": "the crickets in the quiet"},
+    {"id": "G32-17", "item": "GOLD_TAPE_32_Electricity", "file": "G32-17-Electrical Buzz.wav", "for": "the phone buzzing"},
+    {"id": "MECHSwtch", "item": "SSE_Library_MECHANICAL", "file": "SWITCH/MECHSwtch_Footsteps; turning off several light switches_CS_USC.wav", "for": "both light switches"},
+    {"id": "MECHLock", "item": "SSE_Library_MECHANICAL", "file": "LOCK/MECHLock_Lock opens; could be door; gun or other small_CS_USC.wav", "for": "the ticking clock"},
+    {"id": "AMBOffc-Movement", "item": "SSE_Library_AMBIENCE", "file": "OFFICE/AMBOffc_Movement in indoor space; office or waiting_CS_USC.wav", "for": "the office at six"},
+    {"id": "GAMECas-Wheel", "item": "SSE_Library_GAMES", "file": "CASINO/GAMECas_Wheel of fortune; lucky number wheel; bike_CS_USC.wav", "for": "Savvo's total counting up"}
+  ]
+}
