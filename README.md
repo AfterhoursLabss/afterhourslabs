@@ -29,4 +29,4 @@ Every room has its own link: `/#savvo`, `/#revivaa`, `/#kinplay`, `/#lab` and `/
 
 With reduced motion turned on, or without JavaScript, the site reads as a normal page.
 
-The site's address is set once, at the top of `src/content/studio.ts`. Link previews, the sitemap, `robots.txt`, `llms.txt` and structured data all use it.
+The site's address is set once, at the top of `src/content/studio.ts`. Link previews, the sitemap, `robots.txt`, `llms.txt` and structured data all use it. The old address, `afterhourslabs.vercel.app`, forwards to it from `next.config.ts`.
