@@ -1,5 +1,5 @@
 // The site's own address. Link previews, the sitemap and llms.txt all read it from here.
-const url = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.afterhourslabs.space";
+const url = process.env.NEXT_PUBLIC_SITE_URL ?? "https://afterhourslabs.space";
 
 export const studio = {
   name: "AfterHours Labs",

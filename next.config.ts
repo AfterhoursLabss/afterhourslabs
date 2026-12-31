@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
     {
       source: `/:path((?!${proof}$).*)`,
       has: [{ type: "host", value: "afterhourslabs\\.vercel\\.app" }],
-      destination: "https://www.afterhourslabs.space/:path",
+      destination: "https://afterhourslabs.space/:path",
       permanent: true,
     },
   ],
