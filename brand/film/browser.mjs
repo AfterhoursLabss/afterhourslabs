@@ -64,10 +64,11 @@ export async function open(url, { width = 1280, height = 720 } = {}) {
       if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
       return r.result.value;
     },
-    close() {
-      socket.close();
-      chrome.once("exit", () => rmSync(profile, { recursive: true, force: true, maxRetries: 3 }));
-      chrome.kill();
+    async close() {
+      const gone = new Promise((resolve) => chrome.once("exit", resolve));
+      send("Browser.close").catch(() => {}); // a clean goodbye, so nothing is still writing to the profile
+      await gone;
+      rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
     },
   };
 }
