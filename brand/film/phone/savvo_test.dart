@@ -203,7 +203,7 @@ void main() {
       await tester.runAsync(() async {
         final b =
             key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-        final ui.Image image = await b.toImage(pixelRatio: dpr);
+        final ui.Image image = await b.toImage(pixelRatio: dpr * 2);
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
         File(
           '${dir.path}/${f.toString().padLeft(3, '0')}.png',

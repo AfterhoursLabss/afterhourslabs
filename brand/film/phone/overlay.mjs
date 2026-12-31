@@ -1,4 +1,5 @@
 // The parts of the picture that Android draws, not Savvo: the status bar and the bank's text message.
+// Laid out on a 1080 x 2400 screen and saved at twice that, like the recording.
 //
 //   node phone/overlay.mjs <folder>
 import { writeFileSync } from "node:fs";
@@ -19,8 +20,10 @@ const tab = await open(pathToFileURL(page).href, { width: 1100, height: 400 });
 await tab.js(`(async () => {
   await Promise.all([500, 600, 700].map((w) => document.fonts.load(w + " 40px Figtree", "8:41 ₹")));
   window.draw = (width, height, paint) => {
-    const canvas = Object.assign(document.createElement("canvas"), { width, height });
-    paint(canvas.getContext("2d"));
+    const canvas = Object.assign(document.createElement("canvas"), { width: width * 2, height: height * 2 });
+    const x = canvas.getContext("2d");
+    x.scale(2, 2);
+    paint(x);
     return canvas.toDataURL("image/png");
   };
 })()`);
