@@ -11,8 +11,7 @@ for spec in a[2:]:
     (st, rest) = spec.split(':')
     reset(w, w * 9 // 16, spp)
     bpy.context.scene.render.use_motion_blur = False
-    kit._F.clear()
-    kit._dom.clear()
+    [d.clear() for d in (kit._F, kit._dom, kit._base, kit._tips)]
     o = globals()[st]()
     for one in rest.split('/'):
         (n, ts) = one.split('@')
