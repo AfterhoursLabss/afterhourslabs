@@ -26,8 +26,7 @@ if __name__ == '__main__':
         ) if f % step == 0 and (not os.path.exists(os.path.join(out, 'f%05d.png' % f)))]
         if not todo:
             continue
-        # the small print on Savvo's screen needs more samples than anything else in the film
-        reset(w, w * 9 // 16, spp * 5 if name == 'Savvo' else spp)
+        reset(w, w * 9 // 16, spp)
         [d.clear() for d in (kit._F, kit._dom, kit._base, kit._tips)]
         o = globals()[name]()
         s = bpy.context.scene
@@ -58,6 +57,8 @@ if __name__ == '__main__':
         bpy.app.handlers.frame_change_pre.append(go)
         for (n, f) in todo:
             now[0] = n
+            # the small print on Savvo's screen needs more samples than anything else in the film
+            s.cycles.samples = spp * 2 if n in ('savvo2', 'savvo3') else spp
             if hasattr(o, 'picture'):
                 (im, p) = o.picture(f / FPS)
                 im.image.filepath = p
