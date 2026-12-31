@@ -36,4 +36,5 @@ To look at a few frames without rendering the film:
 blender -b --factory-startup --python brand/film/blender/still.py -- 960 24 End:gap@48.9,50.4
 ```
 
-The names, payments and amounts are made up. The phone shows Savvo itself, recorded on an Android emulator.
+The names, payments and amounts are made up. The phone shows Savvo itself, filmed
+from the app's own code as it was on 31 December 2026. If Savvo's look changes, `savvo-screen.mp4` needs filming again.
