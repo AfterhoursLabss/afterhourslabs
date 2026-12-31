@@ -30,6 +30,7 @@ def reset(w=1920, h=1080, spp=64, fps=24):
     c = s.cycles
     c.device = 'GPU'
     c.samples = spp
+    c.use_auto_tile = False
     c.use_adaptive_sampling = True
     c.adaptive_threshold = 0.05
     c.adaptive_min_samples = 10
@@ -60,7 +61,8 @@ def reset(w=1920, h=1080, spp=64, fps=24):
     r.use_persistent_data = True
     r.film_transparent = False
     r.image_settings.file_format = 'PNG'
-    r.image_settings.color_depth = '16'
+    r.image_settings.color_mode = 'RGB'
+    r.image_settings.color_depth = '8'
     r.image_settings.compression = 15
     s.view_settings.view_transform = 'AgX'
     s.view_settings.look = 'AgX - Medium High Contrast'

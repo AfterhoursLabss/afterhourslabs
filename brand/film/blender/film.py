@@ -27,7 +27,7 @@ if __name__ == '__main__':
         if not todo:
             continue
         # the small print on Savvo's screen needs more samples than anything else in the film
-        reset(w, w * 9 // 16, spp * 2 if name == 'Savvo' else spp)
+        reset(w, w * 9 // 16, spp * 5 if name == 'Savvo' else spp)
         [d.clear() for d in (kit._F, kit._dom, kit._base, kit._tips)]
         o = globals()[name]()
         s = bpy.context.scene
@@ -35,8 +35,6 @@ if __name__ == '__main__':
         now = [None]
         hid = {}
         t0 = time.time()
-        if w < 1000:
-            s.render.image_settings.color_depth = '8'
 
         def go(sc, dg=None):
             try:
