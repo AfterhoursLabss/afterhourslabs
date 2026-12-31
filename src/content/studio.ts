@@ -1,5 +1,5 @@
-// The one place to change when the studio gets its own domain.
-const url = process.env.NEXT_PUBLIC_SITE_URL ?? "https://afterhourslabs.vercel.app";
+// The site's own address. Link previews, the sitemap and llms.txt all read it from here.
+const url = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.afterhourslabs.space";
 
 export const studio = {
   name: "AfterHours Labs",
