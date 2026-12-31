@@ -381,7 +381,7 @@ def area(at, to, power, col=(0.55, 0.7, 1), size=0.3, y=None):
     aim(o, at, to)
     return o
 
-def bokeh(n=60, seed=4, y=(2.2, 4.5), x=(-3, 3), z=(-0.2, 1.6), k=9):
+def bokeh(n=60, seed=4, y=(2.2, 4.5), x=(-3, 3), z=(-0.2, 1.6), k=9, skip=()):
     rnd = random.Random(seed)
     me = None
     for i in range(n):
@@ -394,6 +394,8 @@ def bokeh(n=60, seed=4, y=(2.2, 4.5), x=(-3, 3), z=(-0.2, 1.6), k=9):
         m = emit('l%d' % i, c, k * rnd.uniform(0.4, 1.6))
         m.cycles.emission_sampling = 'NONE'
         o.data.materials.append(m)
+        if i in skip:
+            bpy.data.objects.remove(o)
 
 def shoot(name, frame=None):
     s = bpy.context.scene

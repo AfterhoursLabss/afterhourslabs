@@ -355,7 +355,8 @@ class End(Set):
         s.sw0 = tuple(s.sw.location)
         s.pool = spot((-0.05, -0.3, 0.44), (-0.02, 0.012, 0.012), 6.0, (1, 0.8, 0.55), 25, 1.0, 0.02)
         s.fill = area((-0.1, -0.9, 0.75), (0.05, 0, 0.02), 2.0, (0.92, 0.84, 0.86), 0.7)
-        bokeh(120, y=(2.0, 3.4), x=(-3.2, 3.6), z=(-0.25, 0.95), k=26)
+        # number 36 would sit right on the corner of the frame and flicker
+        bokeh(120, y=(2.0, 3.4), x=(-3.2, 3.6), z=(-0.25, 0.95), k=26, skip=(36,))
 
     def pose(s, t):
         end = t >= s.cut
