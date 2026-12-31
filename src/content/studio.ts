@@ -19,7 +19,7 @@ type App = { name: string; site: string; code?: string; platform: string; chapte
 export const apps: Record<Exclude<RoomId, "lab">, App> = {
   savvo: {
     name: "Savvo",
-    site: "https://savvo.oxvishall.xyz",
+    site: "https://savvo.afterhourslabs.space",
     code: "https://github.com/AfterhoursLabss/savvo.app",
     platform: "Android, coming soon to Google Play",
     chapters: [
@@ -74,7 +74,7 @@ export const apps: Record<Exclude<RoomId, "lab">, App> = {
   },
   kinplay: {
     name: "Kinplay",
-    site: "https://kinplayy.vercel.app",
+    site: "https://kinplay.afterhourslabs.space",
     code: "https://github.com/AfterhoursLabss/kinplay.web",
     platform: "Free, in your browser",
     chapters: [
