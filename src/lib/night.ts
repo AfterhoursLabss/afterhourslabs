@@ -42,6 +42,8 @@ export const NIGHT = end;
 
 /** Where in the night a room's chapter is fully open. */
 export const stopAt = (id: RoomId, chapter = 0) => arrive[id] + (chapter + 0.5) * STEP;
+/** The same, for a chapter of the lab with a link of its own, like /#brand. */
+export const stopFor = (id: string) => stopAt("lab", lab.findIndex((c) => c.id === id));
 export const chapterAt = (id: RoomId, p: number) => clamp(Math.floor((p - arrive[id]) / STEP), 0, CHAPTERS[id] - 1);
 
 const START_HOUR = 18;

@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { LazyMotion, domAnimation } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import type { RoomId } from "@/content/studio";
+import { lab, type RoomId } from "@/content/studio";
 import { City, LIT, skyTop } from "@/lib/city";
 import { Place } from "./place";
 import { NIGHT, chapterAt, clock, hourAt, smooth, stopAt, viewAt } from "@/lib/night";
@@ -14,7 +14,7 @@ const IDS = ["savvo", "revivaa", "kinplay", "lab"] as const satisfies readonly R
 const NAMES: Record<RoomId, string> = { savvo: "Savvo", revivaa: "Revivaa", kinplay: "Kinplay", lab: "The lab" };
 
 /** Every place with a link of its own, like /#revivaa. */
-const LINKS = new Map<string, number>([...IDS.map((id) => [id, stopAt(id)] as const), ["brand", stopAt("lab", 1)]]);
+const LINKS = new Map<string, number>([...IDS.map((id) => [id, stopAt(id)] as const), ...lab.flatMap((c, i) => (c.id ? [[c.id, stopAt("lab", i)] as const] : []))]);
 
 type Props = { rooms: Record<RoomId, ReactNode>; dusk: ReactNode; dawn: ReactNode };
 
@@ -179,7 +179,8 @@ export function Night({ rooms, dusk, dawn }: Props) {
       if (was !== is) {
         // The address follows along, so it can be copied, and Back returns to the room you left.
         clearTimeout(naming);
-        const link = inside ? `#${inside === "lab" && open.lab ? "brand" : inside}` : "";
+        const named = inside === "lab" && lab.slice(0, open.lab + 1).findLast((c) => c.id)?.id;
+        const link = inside ? `#${named || inside}` : "";
         if (was)
           naming = window.setTimeout(() => {
             if (location.hash !== link) history.replaceState(null, "", link || location.pathname + location.search);

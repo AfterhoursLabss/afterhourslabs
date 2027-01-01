@@ -6,7 +6,7 @@ import { LabRoom } from "@/components/rooms/LabRoom";
 import { RevivaaRoom } from "@/components/rooms/RevivaaRoom";
 import { SavvoRoom } from "@/components/rooms/SavvoRoom";
 import { studio } from "@/content/studio";
-import { stopAt } from "@/lib/night";
+import { stopFor } from "@/lib/night";
 import { structuredData } from "@/lib/structured-data";
 
 export default function Home() {
@@ -19,7 +19,7 @@ export default function Home() {
           AfterHours Labs
         </span>
         <nav aria-label="Studio">
-          <a href="#brand" data-goto={stopAt("lab", 1)} data-seconds="2.4">
+          <a href="#brand" data-goto={stopFor("brand")} data-seconds="2.4">
             Brand
           </a>
           <Out href={studio.github}>GitHub</Out>
