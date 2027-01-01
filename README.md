@@ -26,7 +26,7 @@ To try it on a phone, join the same Wi-Fi and open the Network address it prints
 | `src/app/not-found.tsx` | The page for addresses that don't exist: the city at 04:04. |
 | `src/components/Flask.tsx` | The liquid in the lab. It only downloads when you get close. |
 
-Every room has its own link: `/#savvo`, `/#revivaa`, `/#kinplay`, `/#lab` and `/#brand`. The address updates as you scroll, so you can copy it from any room.
+Every room has its own link: `/#savvo`, `/#revivaa`, `/#kinplay`, `/#lab`, `/#build` (the invitation) and `/#brand`. The address updates as you scroll, so you can copy it from any room.
 
 With reduced motion turned on, or without JavaScript, the site reads as a normal page.
 
