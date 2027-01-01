@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Night } from "@/components/Night";
 import { Out } from "@/components/Out";
+import { Write } from "@/components/Write";
 import { KinplayRoom } from "@/components/rooms/KinplayRoom";
 import { LabRoom } from "@/components/rooms/LabRoom";
 import { RevivaaRoom } from "@/components/rooms/RevivaaRoom";
@@ -19,6 +20,9 @@ export default function Home() {
           AfterHours Labs
         </span>
         <nav aria-label="Studio">
+          <a href="#build" data-goto={stopFor("build")} data-seconds="2.4">
+            Build with us
+          </a>
           <a href="#brand" data-goto={stopFor("brand")} data-seconds="2.4">
             Brand
           </a>
@@ -36,11 +40,9 @@ export default function Home() {
         dawn={
           <>
             <h2>Good morning.</h2>
-            <p>Back to the day job. Lights on again at six.</p>
+            <p>Got an app idea? Build it with us after six.</p>
             <p className="links">
-              <Out className="go" href={studio.github}>
-                Follow us on GitHub
-              </Out>
+              <Write />
               <button data-goto="0" data-seconds="4">
                 Relive the night
               </button>
