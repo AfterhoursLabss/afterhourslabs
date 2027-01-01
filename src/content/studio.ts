@@ -7,6 +7,7 @@ export const studio = {
   description:
     "AfterHours Labs is an indie studio. We make useful apps in the hours after the day job: Savvo, Revivaa and Kinplay.",
   github: "https://github.com/AfterhoursLabss",
+  email: "hello@afterhourslabs.space",
 };
 
 export type RoomId = "savvo" | "revivaa" | "kinplay" | "lab";
@@ -97,6 +98,12 @@ export const lab: Chapter[] = [
     tab: "The flask",
     title: "Shake well after dark",
     text: "This is where the next one starts. Give it a stir, or pick something up and throw it.",
+  },
+  {
+    tab: "Your idea",
+    id: "build",
+    title: "Got an app idea?",
+    text: "Build it with us, all the way to the Play Store. You don’t need a plan yet: one line is enough to start.",
   },
   {
     tab: "Logo",

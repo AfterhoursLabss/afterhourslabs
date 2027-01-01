@@ -64,6 +64,7 @@ button {
 .top a {
   padding: 10px 0;
   font-weight: 500;
+  white-space: nowrap;
 }
 .top a:hover,
 .links a:not(.go):hover,
@@ -831,6 +832,153 @@ html:not([data-live]) .tabs {
   cursor: grab;
 }
 
+/* The dominoes from the film */
+.gap {
+  width: min(100%, 680px);
+}
+.gap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.gap text {
+  font-size: 23px;
+  font-weight: 700;
+  text-anchor: middle;
+  fill: #15142b;
+}
+.stone {
+  fill: #d8d2c8;
+  transition: fill 0.5s 0.45s;
+}
+.gap[data-step="lit"] .stone {
+  fill: #f6f1e7;
+}
+.gap .mine .stone {
+  fill: var(--moon);
+}
+.gap[data-step="missing"] .mine {
+  cursor: grab;
+}
+.gap[data-step="missing"] .mine:active {
+  cursor: grabbing;
+}
+.gap[data-step="placed"] .mine {
+  cursor: pointer;
+}
+.slot {
+  fill: none;
+  stroke: #7d74d8;
+  stroke-width: 2.5;
+  stroke-dasharray: 9 7;
+  transition: opacity 0.2s;
+}
+.gap:not([data-step="missing"]) .slot {
+  opacity: 0;
+}
+.board,
+.gap .button {
+  fill: #3b3585;
+}
+.gap .button {
+  fill: #7d74d8;
+  transition: transform 0.12s;
+}
+.gap[data-step="lit"] .button {
+  transform: translateY(9px);
+}
+.wire {
+  fill: none;
+  stroke: #3b3585;
+  stroke-width: 4;
+}
+.current {
+  stroke: var(--moon);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.gap[data-step="lit"] .current {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s 0.08s linear;
+}
+.glow {
+  opacity: 0;
+}
+.gap[data-step="lit"] .glow {
+  opacity: 1;
+  transition: opacity 0.7s 0.42s;
+}
+.crescent {
+  fill: #5a4fc4;
+}
+.gap[data-step="lit"] .crescent {
+  fill: var(--moon);
+  transition: fill 0.25s 0.42s;
+}
+.glass {
+  fill: none;
+  stroke: #a9a4c4;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.rim {
+  fill: #a9a4c4;
+}
+.gap[data-step="lit"] :is(.glass, .rim) {
+  stroke: #f6f1e7;
+  transition: stroke 0.25s 0.42s;
+}
+.gap[data-step="lit"] .rim {
+  fill: #f6f1e7;
+}
+.cat {
+  fill: #0b0a18;
+  stroke: #0b0a18;
+  stroke-width: 0;
+}
+.eyes {
+  fill: var(--moon);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+[data-live] .eyes {
+  animation: blink 5.5s infinite;
+}
+.pupils {
+  fill: #0b0a18;
+}
+@keyframes blink {
+  0%,
+  96%,
+  100% {
+    transform: none;
+  }
+  98% {
+    transform: scaleY(0.06);
+  }
+}
+.chapter .go {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.4s 0.4s;
+}
+.chapter:has(.gap[data-step="lit"]) .go {
+  background: var(--moon);
+}
+.address {
+  font-weight: 500;
+}
+.address button {
+  margin-left: 8px;
+  padding: 4px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
 /* Each room is papered with its own logo's shapes */
 .room::before {
   content: "";
@@ -1136,6 +1284,15 @@ main.asleep .beat {
 }
 
 @media (max-width: 860px) {
+  /* The lab has a tab for the brand, so on phones the invitation gets its place up here */
+  .top a[href="#brand"] {
+    display: none;
+  }
+  /* The shelf runs from edge to edge */
+  .gap svg {
+    width: calc(100% + 2 * var(--edge));
+    margin-inline: calc(-1 * var(--edge));
+  }
   .room {
     padding: 74px var(--edge) 86px;
   }
@@ -1621,6 +1778,19 @@ main.asleep .beat {
   }
 }
 
+/* Phones held upright: no room up here for both links, and the lab has this one too */
+@media (max-width: 440px) {
+  .top a[href^="https"] {
+    display: none;
+  }
+  .beat .links {
+    column-gap: 12px;
+  }
+  .beat .links .go {
+    padding-inline: 18px;
+  }
+}
+
 /* Most phones: all five activities on one row */
 @media (max-width: 410px) {
   .quests .chips {
@@ -1634,6 +1804,10 @@ main.asleep .beat {
 
 /* Phones held sideways, and very short windows: words on the left, something to play with on the right */
 @media (max-height: 500px) and (min-aspect-ratio: 5/4) {
+  .gap svg {
+    width: 100%;
+    margin-inline: 0;
+  }
   .top {
     padding-block: 4px;
     font-size: 15px;
