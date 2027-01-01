@@ -13,6 +13,7 @@ export const structuredData = JSON.stringify({
       url: studio.url,
       description: studio.description,
       logo: `${studio.url}/apple-icon.png`,
+      email: studio.email,
       sameAs: [studio.github],
     },
     { "@type": "WebSite", "@id": `${studio.url}/#site`, name: studio.name, url: studio.url, publisher: { "@id": org } },
